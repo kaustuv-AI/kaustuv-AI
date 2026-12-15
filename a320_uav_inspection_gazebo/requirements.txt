@@ -1,0 +1,7 @@
+# Python packages for the mission scripts (PX4 + Gazebo installed separately)
+mavsdk<4          # classic MAVSDK-Python API (System().connect()); v4 changed the API
+matplotlib
+numpy
+pillow
+pytest
+# Gazebo camera bindings come from apt:  sudo apt install python3-gz-transport13 python3-gz-msgs10

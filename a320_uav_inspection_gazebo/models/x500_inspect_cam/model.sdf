@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PX4 x500 quadcopter + downward-looking (nadir) inspection camera.
+     Camera points straight down, image top = drone nose, like the frustum in
+     the MATLAB "Step 15 - UAV Camera Inspection" figure. -->
+<sdf version="1.9">
+  <model name="x500_inspect_cam">
+    <include merge="true">
+      <uri>x500</uri>
+    </include>
+    <link name="inspect_cam_link">
+      <pose relative_to="base_link">0.12 0 -0.10 0 0 0</pose>
+      <inertial>
+        <mass>0.05</mass>
+        <inertia><ixx>0.00004</ixx><iyy>0.00004</iyy><izz>0.00004</izz>
+          <ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <visual name="cam_body">
+        <geometry><box><size>0.05 0.05 0.04</size></box></geometry>
+        <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+      </visual>
+      <sensor name="inspection_camera" type="camera">
+        <!-- pitch +90 deg: optical axis (+X) rotated to point down (-Z) -->
+        <pose>0 0 -0.03 0 1.5708 0</pose>
+        <camera>
+          <horizontal_fov>1.2217</horizontal_fov> <!-- 70 deg: legs stay out of view -->
+          <image><width>800</width><height>600</height></image>
+          <clip><near>0.1</near><far>500</far></clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>5</update_rate>
+        <visualize>true</visualize>
+        <topic>inspection_camera</topic>
+      </sensor>
+    </link>
+    <joint name="InspectCamJoint" type="fixed">
+      <parent>base_link</parent>
+      <child>inspect_cam_link</child>
+    </joint>
+    <!-- Third-person chase camera (topic /chase_camera) for videos/screenshots;
+         not used for inspection. 7 m behind, 3.5 m above, looking at the drone. -->
+    <link name="chase_cam_link">
+      <pose relative_to="base_link">-7 0 3.5 0 0.42 0</pose>
+      <inertial><mass>0.001</mass>
+        <inertia><ixx>1e-6</ixx><iyy>1e-6</iyy><izz>1e-6</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+      </inertial>
+      <sensor name="chase_camera" type="camera">
+        <camera>
+          <horizontal_fov>1.40</horizontal_fov>
+          <image><width>960</width><height>540</height></image>
+          <clip><near>0.3</near><far>600</far></clip>
+        </camera>
+        <always_on>1</always_on>
+        <update_rate>4</update_rate>
+        <topic>chase_camera</topic>
+      </sensor>
+    </link>
+    <joint name="ChaseCamJoint" type="fixed">
+      <parent>base_link</parent>
+      <child>chase_cam_link</child>
+    </joint>
+  </model>
+</sdf>

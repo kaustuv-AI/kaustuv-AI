@@ -1,0 +1,14 @@
+{
+  "aircraft": {
+    "lat": 47.397971057728974,
+    "lon": 8.546163739800146,
+    "heading_deg": 0.0
+  },
+  "ground_amsl_m": 0.36100003123283386,
+  "transit_agl_m": 20.0,
+  "points": 5,
+  "horiz_err_mean_m": 0.0459948027438827,
+  "horiz_err_max_m": 0.08120446067708408,
+  "horiz_err_rms_m": 0.04969856202755135,
+  "photos": 5
+}

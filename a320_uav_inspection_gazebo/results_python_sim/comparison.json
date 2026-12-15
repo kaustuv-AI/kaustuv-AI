@@ -1,0 +1,90 @@
+[
+  {
+    "flight_time_s": 129.4,
+    "path_length_m": 244.60603404561869,
+    "tracking_rms_m": 0.27151765885158324,
+    "tracking_max_m": 0.37954418879196034,
+    "hover_rms_m": 0.08246180706569808,
+    "min_clearance_m": 3.5187223171528803,
+    "safety_margin_m": 3.0,
+    "margin_violated": false,
+    "max_speed_ms": 3.118897776901633,
+    "max_tilt_deg": 17.6050554022443,
+    "motor_saturation_pct": 0.0,
+    "landed_error_m": 0.018130653155262848,
+    "gnss": "rtk",
+    "ki": 0.0,
+    "wind_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "label": "PD, RTK, no wind"
+  },
+  {
+    "flight_time_s": 129.4,
+    "path_length_m": 245.28206305822002,
+    "tracking_rms_m": 0.3974123754048754,
+    "tracking_max_m": 0.7702780078450717,
+    "hover_rms_m": 0.2935591002259632,
+    "min_clearance_m": 3.5126137958331647,
+    "safety_margin_m": 3.0,
+    "margin_violated": false,
+    "max_speed_ms": 3.1046107649307113,
+    "max_tilt_deg": 19.721793796265448,
+    "motor_saturation_pct": 0.0,
+    "landed_error_m": 0.2604579462632254,
+    "gnss": "rtk",
+    "ki": 0.0,
+    "wind_mean": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "label": "PD, RTK, wind"
+  },
+  {
+    "flight_time_s": 129.4,
+    "path_length_m": 248.01540824420522,
+    "tracking_rms_m": 1.7151109392006718,
+    "tracking_max_m": 3.044706826367856,
+    "hover_rms_m": 1.7524967569674947,
+    "min_clearance_m": 2.8384734765936126,
+    "safety_margin_m": 3.0,
+    "margin_violated": false,
+    "max_speed_ms": 3.3553897715691257,
+    "max_tilt_deg": 19.51906776481878,
+    "motor_saturation_pct": 0.0,
+    "landed_error_m": 1.341569328527447,
+    "gnss": "gnss",
+    "ki": 0.0,
+    "wind_mean": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "label": "PD, standard GPS, wind"
+  },
+  {
+    "flight_time_s": 129.4,
+    "path_length_m": 248.52864749834947,
+    "tracking_rms_m": 0.1818703821565976,
+    "tracking_max_m": 0.4137320162838533,
+    "hover_rms_m": 0.2531153659632127,
+    "min_clearance_m": 3.538921599683662,
+    "safety_margin_m": 3.0,
+    "margin_violated": false,
+    "max_speed_ms": 3.18584719367927,
+    "max_tilt_deg": 19.741653113064263,
+    "motor_saturation_pct": 0.0,
+    "landed_error_m": 0.044610604049800835,
+    "gnss": "rtk",
+    "ki": 0.5,
+    "wind_mean": [
+      2.0,
+      1.0,
+      0.0
+    ],
+    "label": "PID, RTK, wind"
+  }
+]

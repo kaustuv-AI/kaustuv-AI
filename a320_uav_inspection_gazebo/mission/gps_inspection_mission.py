@@ -12,7 +12,7 @@ At every inspection point the UAV:
     4. climbs back to transit altitude.
 
 All navigation targets are GPS coordinates (lat, lon, AMSL altitude) computed
-from the aircraft's GPS position + heading (mission/inspection_plan.py), sent
+from the aircraft's GPS position + heading (uavinsp/aircraft.py), sent
 with MAVLink (MAV_CMD_DO_REPOSITION through MAVSDK action.goto_location).
 Arrival is verified from the vehicle's own GPS/EKF global position.
 
@@ -28,14 +28,11 @@ import os
 import sys
 import time
 
-try:                                   # MAVSDK gRPC API (2.x / 3.x)
-    import mavsdk_grpc as _mavsdk      # new package name for the same API
-except ImportError:
-    import mavsdk as _mavsdk
-System = _mavsdk.System
 
-from geo import geodetic_to_enu, horizontal_distance_m
-from inspection_plan import (AIRCRAFT_HEADING_DEG, AIRCRAFT_LAT, AIRCRAFT_LON,
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from uavinsp.px4 import System  # noqa: E402
+from uavinsp.geo import geodetic_to_enu, horizontal_distance_m
+from uavinsp.aircraft import (AIRCRAFT_HEADING_DEG, AIRCRAFT_LAT, AIRCRAFT_LON,
                              TRANSIT_AGL_M, build_waypoints, check_plan)
 
 
@@ -113,7 +110,7 @@ async def run(args):
     camera = None
     if not args.no_camera:
         try:
-            from camera_capture import GzCamera
+            from uavinsp.camera_capture import GzCamera
             camera = GzCamera(args.camera_topic)
             print(f"\nCamera: {camera.topic}")
         except Exception as e:  # noqa: BLE001 - camera is optional

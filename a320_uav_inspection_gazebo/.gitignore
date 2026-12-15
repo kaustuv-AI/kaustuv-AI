@@ -2,3 +2,4 @@ __pycache__/
 .pytest_cache/
 results/chase/
 results/observer/
+results_gazebo_rrt_pd/chase/

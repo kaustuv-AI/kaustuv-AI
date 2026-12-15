@@ -9,14 +9,16 @@ import csv
 import json
 import math
 import os
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
-from geo import geodetic_to_enu  # noqa: E402
-from inspection_plan import A320, INSPECTION_POINTS, body_to_enu  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from uavinsp.geo import geodetic_to_enu  # noqa: E402
+from uavinsp.aircraft import A320, INSPECTION_POINTS, body_to_enu  # noqa: E402
 
 
 def aircraft_outline(heading):

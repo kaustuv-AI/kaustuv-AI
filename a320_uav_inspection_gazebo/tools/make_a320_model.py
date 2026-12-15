@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate models/a320_airliner/model.sdf from mission/inspection_plan.py.
+"""Generate models/a320_airliner/model.sdf from uavinsp/aircraft.py.
 
 The aircraft is built from simple primitives (cylinder, ellipsoid, box) at the
 real A320 scale, so no external mesh / internet download is needed. Green
@@ -13,8 +13,8 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "mission"))
-from inspection_plan import A320, INSPECTION_POINTS  # noqa: E402
+sys.path.insert(0, ROOT)
+from uavinsp.aircraft import A320, INSPECTION_POINTS  # noqa: E402
 
 WHITE = "0.95 0.95 0.95 1"
 GREY = "0.75 0.77 0.80 1"

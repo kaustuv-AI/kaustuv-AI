@@ -1,0 +1,120 @@
+{
+  "flight_time_s": 129.4,
+  "path_length_m": 245.28206305822002,
+  "tracking_rms_m": 0.3974123754048754,
+  "tracking_max_m": 0.7702780078450717,
+  "hover_rms_m": 0.2935591002259632,
+  "min_clearance_m": 3.5126137958331647,
+  "safety_margin_m": 3.0,
+  "margin_violated": false,
+  "max_speed_ms": 3.1046107649307113,
+  "max_tilt_deg": 19.721793796265448,
+  "motor_saturation_pct": 0.0,
+  "landed_error_m": 0.2604579462632254,
+  "photos": [
+    {
+      "name": "Nose",
+      "t": 31.0,
+      "err_m": 0.3096023363129371,
+      "horiz_err_m": 0.30951652595982404,
+      "vert_err_m": 0.007288813908349567,
+      "clearance_m": 4.1438219019554925
+    },
+    {
+      "name": "Left Wing",
+      "t": 47.32,
+      "err_m": 0.38493334715414756,
+      "horiz_err_m": 0.384356616306057,
+      "vert_err_m": -0.021063552716812595,
+      "clearance_m": 3.9833850723333644
+    },
+    {
+      "name": "Right Wing",
+      "t": 65.26,
+      "err_m": 0.2898581949926304,
+      "horiz_err_m": 0.2898445010628196,
+      "vert_err_m": 0.002817518062213864,
+      "clearance_m": 4.009121573401135
+    },
+    {
+      "name": "Tail",
+      "t": 78.7,
+      "err_m": 0.279255959884422,
+      "horiz_err_m": 0.2791965449682259,
+      "vert_err_m": -0.005760243812144239,
+      "clearance_m": 3.884374102317978
+    },
+    {
+      "name": "Nose",
+      "t": 97.26,
+      "err_m": 0.15606910728549572,
+      "horiz_err_m": 0.15606443717960075,
+      "vert_err_m": -0.0012073511113310786,
+      "clearance_m": 4.068689066132746
+    }
+  ],
+  "gnss": "rtk",
+  "ki": 0.0,
+  "wind_mean": [
+    2.0,
+    1.0,
+    0.0
+  ],
+  "label": "PD + rtk",
+  "planner": [
+    {
+      "leg": "Nose",
+      "rrt_iterations": 3000,
+      "nodes": 2908,
+      "first_cost_m": 60.00813793712934,
+      "rrt_cost_m": 58.36412410112516,
+      "min_clearance_m": 4.057464256006828,
+      "plan_time_s": 1.8451392650604248
+    },
+    {
+      "leg": "Left Wing",
+      "rrt_iterations": 0,
+      "nodes": 2,
+      "first_cost_m": 30.979690524600144,
+      "rrt_cost_m": 30.979690524600144,
+      "min_clearance_m": 4.000078124237075,
+      "plan_time_s": 0.0007998943328857422
+    },
+    {
+      "leg": "Right Wing",
+      "rrt_iterations": 0,
+      "nodes": 2,
+      "first_cost_m": 35.8,
+      "rrt_cost_m": 35.8,
+      "min_clearance_m": 4.000078124237075,
+      "plan_time_s": 0.00067901611328125
+    },
+    {
+      "leg": "Tail",
+      "rrt_iterations": 3000,
+      "nodes": 2842,
+      "first_cost_m": 23.834866898895203,
+      "rrt_cost_m": 23.628262125001417,
+      "min_clearance_m": 3.561001134812813,
+      "plan_time_s": 1.7477331161499023
+    },
+    {
+      "leg": "Nose",
+      "rrt_iterations": 3000,
+      "nodes": 2923,
+      "first_cost_m": 49.88861782826437,
+      "rrt_cost_m": 40.46237620731445,
+      "min_clearance_m": 3.5189164749413964,
+      "plan_time_s": 1.907243013381958
+    },
+    {
+      "leg": "Pad",
+      "rrt_iterations": 3000,
+      "nodes": 2927,
+      "first_cost_m": 67.3047984851287,
+      "rrt_cost_m": 61.289083976446015,
+      "min_clearance_m": 3.8418036999494016,
+      "plan_time_s": 1.6077709197998047
+    }
+  ]
+}

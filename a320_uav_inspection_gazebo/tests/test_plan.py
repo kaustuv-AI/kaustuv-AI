@@ -2,9 +2,9 @@ import math
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "mission"))
-from geo import enu_to_geodetic, geodetic_to_enu, horizontal_distance_m  # noqa: E402
-from inspection_plan import (A320, AIRCRAFT_LAT, AIRCRAFT_LON, INSPECTION_POINTS,  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from uavinsp.geo import enu_to_geodetic, geodetic_to_enu, horizontal_distance_m  # noqa: E402
+from uavinsp.aircraft import (A320, AIRCRAFT_LAT, AIRCRAFT_LON, INSPECTION_POINTS,  # noqa: E402
                              body_to_enu, build_waypoints, check_plan)
 
 

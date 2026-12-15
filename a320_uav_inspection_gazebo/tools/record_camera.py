@@ -10,8 +10,8 @@ import os
 import sys
 import time
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mission"))
-from camera_capture import GzCamera  # noqa: E402
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from uavinsp.camera_capture import GzCamera  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--topic", default="/observer_camera")

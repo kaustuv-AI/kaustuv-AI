@@ -301,6 +301,123 @@ Possible extensions:
 
 ---
 
+## 12. GPS-denied navigation (hangar operation)
+
+Inside a hangar GNSS is unavailable, and the magnetometer is useless next to tonnes of aluminium and steel.
+The drone must still keep ≥ 3 m from the aircraft and know where each photo was taken, so it needs another
+absolute position reference. The design follows common indoor-UAV practice: **visual-inertial odometry + fiducial
+markers + the autopilot's EKF**.
+
+```
+ tracking camera / VIO ──► pose in VIO frame (drifts ~1 % of distance)
+                                 │
+ nadir camera ──► ArUco detection ──► absolute pose in aircraft frame (surveyed markers)
+                                 │
+                   FiducialCorrector: T(aircraft ← VIO) = yaw ψ + offset o   (blended, gated)
+                                 │
+              MAVLink ODOMETRY (LOCAL_NED, 30 Hz) ──► PX4 EKF2 (EV pos + vel + yaw)
+                                 │
+              local position = aircraft frame ──► RRT* + PD mission (unchanged)
+```
+
+### 12.1 Frames
+* **Aircraft frame:** origin mid-fuselage on the floor; x = East / right wing, y = North / nose, z = up.
+  All view-points, markers and defects are expressed in it. The inspection is therefore independent of where
+  the aircraft is parked: re-survey the markers and fly.
+* **VIO frame:** wherever the VIO started (position 0, heading +x). It is related to the aircraft frame by an
+  unknown yaw and offset that drift slowly.
+* PX4 uses NED / FRD. The bridge converts ENU / FLU → NED / FRD (`uavinsp/vio.py: enu_flu_to_ned_frd`) and sends
+  quaternion, position, body velocity and covariances.
+
+### 12.2 Absolute fix from an ArUco marker
+For marker corners **X**ᵢ (surveyed, 3-D) and detected pixels **u**ᵢ, PnP solves for the camera pose. A single
+0.75 m marker seen from 9 m spans only ~75 px, so the PnP tilt is poorly observable and couples into position
+(≈ 0.4 m). The localiser therefore keeps only the PnP **yaw**, takes roll / pitch from the autopilot IMU
+(±0.2°), and solves the camera position linearly from the bearing rays (`_position_from_rays`, least squares).
+Three things that mattered:
+
+* **IPPE plane:** OpenCV's planar IPPE solver assumes the marker plane is z = 0. The markers lie 6–35 mm above the
+  datum, which was enough to make about one solve in seven fail or flip (height errors of up to 17 m). Fix: solve in a
+  marker-centred frame and evaluate both IPPE candidates. After the fix, 14/15 flight photos gave a fix with
+  no outliers.
+* **Corner bias:** small, blurred markers are detected about 1.4 px inside their true edge, which biases the
+  range (about 0.3 m too high at 9 m). This is corrected with `--corner-offset-px` (1.4 px in Gazebo; calibrate on the real camera).
+* **Texture orientation:** the detected corner order is compared with the projection of the surveyed corners
+  using the true pose. This caught a 180° texture rotation in the simulated markers.
+
+### 12.3 Fiducial corrector
+`p_aircraft = Rz(ψ)·p_vio + o`. Each accepted fix gives a measured (ψ, o). It is blended in with
+α = 1 − e^(−Δt/τ), τ = 1 s, so the EKF sees no step. A fix is rejected (outlier gate) if it disagrees with the
+current estimate by > 2 m or > 15° (wrong ID, mirrored solution). A blended correction > 0.5 m increments the
+ODOMETRY `reset_counter`, so EKF2 re-aligns instead of rejecting the jump.
+
+### 12.4 PX4 configuration (`px4/airframes/4020_gz_x500_inspect_vio`)
+`EKF2_GPS_CTRL=0`, `SYS_HAS_GPS=0`, `EKF2_EV_CTRL=15` (EV horizontal + vertical position, velocity, yaw),
+`EKF2_HGT_REF=3` (vision height), `EKF2_MAG_TYPE=5` (no magnetometer), `EKF2_EV_DELAY=20 ms`,
+`COM_ARM_WO_GPS=1`. Note: PX4's *Hold* mode needs a **global** position, which does not exist without GPS.
+Arming in Hold therefore fails. The mission arms directly in **offboard** mode on the ground, climbs with the PD
+controller, and lands with *Land* mode (local position only).
+
+### 12.5 Two more engineering problems found in Gazebo
+* **Blocking planner:** RRT* (≈ 12 s for 6 legs) originally ran on the asyncio thread while the drone hovered.
+  No setpoints were streamed, and the PX4 clock sample went stale. When the loop resumed, the trajectory clock had
+  already advanced 12 s. The drone chased a reference 24 m ahead in a straight line and passed **1.0 m from
+  the fin**. Fix: plan in a worker thread while the hover setpoint keeps streaming, and start the trajectory clock on a
+  fresh telemetry sample. Result: closest approach 3.46 m.
+* **Reference governor** (defence in depth): the trajectory time advances at rate s = clip(2 − e, 0, 1), where e is the
+  tracking error in m. Above 1 m the reference slows, and at 2 m it stops. The drone can then never be pulled off the
+  collision-checked corridor.
+
+### 12.6 Results (verification flight, `results_gps_denied/`)
+| | VIO only | VIO + ArUco → EKF2 |
+|---|---|---|
+| final / RMS position error | 2.6 m after 257 m (peak 3.3 m) | RMS 0.43 m, median 0.34 m |
+| error at the 15 photos | – | 0.13–0.54 m |
+| closest approach to the A320 | – | 3.46 m (≥ 3 m ✔) |
+
+## 13. Defect detection, localisation and reporting
+
+### 13.1 Detector
+YOLOv8 (Ultralytics), classes *crack, dent, corrosion, missing fastener* (+ aliases from other datasets).
+Photos > 1600 px are tiled with overlap and merged by NMS, so small defects keep their pixels.
+The shipped weights are YOLOv8n trained on 1500 synthetic images (procedural aircraft skin, rivets, seams,
+defects pasted on Gazebo backgrounds, photometric augmentation): val mAP50 0.87, precision 0.92, recall 0.79.
+These weights only demonstrate the pipeline. For real use, train on the Roboflow aircraft-defect dataset plus
+your own labelled hangar photos (`tools/train_yolo.py`).
+
+### 13.2 Where is the defect on the aircraft?
+For a box centre (u, v): ray in the camera frame **d**_c = K⁻¹[u, v, 1]ᵀ, rotated to the world with the photo's
+EKF attitude and the camera mount, and starting at the camera position. It is intersected with an exact signed-distance model of
+the A320 by sphere tracing (`uavinsp/surface_model.py`: cylinder fuselage, ellipsoid nose / tail cone,
+wing and tail boxes, engines, fin). The output is the zone and part, the point on the aircraft, the station
+("2.3 m aft of nose tip, 1.0 m right of centre"), and the size from the box and the ground sample distance
+GSD = range / f, corrected for incidence angle. Detections whose ray hits the floor are logged but never
+become findings. Detections of the same class within 1 m in different photos are merged into one **finding**.
+
+### 13.3 Severity (screening)
+Rule table (`aeroinspect/severity.py`, overridable in `config/severity.json`). Each class has a base level:
+crack HIGH, missing fastener HIGH, corrosion MEDIUM, dent MEDIUM. The level is raised by the measured size:
+a crack > 25 mm becomes CRITICAL, corrosion > 100 cm² and a dent > 150 mm go up one level. Nothing on primary
+structure stays LOW. Detections below 55 % confidence are flagged for inspector review. The report states that this is a
+screening aid. Disposition is by certified staff against the SRM / AMM.
+
+### 13.4 Evaluation in simulation
+Eight defect decals (dent, crack, corrosion, missing fastener) are projected onto the A320 model at known
+positions (`models/a320_airliner/seeded_defects_ground_truth.json`). The session is compared with this ground
+truth. Verification flight: **8/8 found, 0 false findings, position error mean 0.37 m, max 0.57 m**.
+This error is dominated by the navigation error at the photo, which is why GPS-denied navigation accuracy
+matters for the report.
+
+### 13.5 More viva questions
+* *Why not just use the VIO?* It drifts about 1 % of the distance (3.3 m peak here). Near an aircraft, that
+  uses the whole safety margin. Markers bound the error.
+* *Why external vision into EKF2 instead of flying on the VIO directly?* The EKF fuses it with the IMU at
+  high rate, handles latency (`EKF2_EV_DELAY`), and keeps PX4's failsafes working.
+* *Why not PnP roll and pitch?* They are poorly observable from one small marker. The IMU is far better.
+* *How is a defect located without GPS?* Photo pose (EKF) + camera model + 3-D aircraft surface → ray-cast.
+* *What limits the accuracy?* Navigation error at the photo (0.1–0.5 m), marker survey accuracy, and the
+  camera calibration. The detector itself is limited by its training data.
+
 ## References
 
 1. S. Karaman, E. Frazzoli, "Sampling-based algorithms for optimal motion planning", *International Journal of Robotics Research*, 30(7), 2011.

@@ -3,3 +3,8 @@ __pycache__/
 results/chase/
 results/observer/
 results_gazebo_rrt_pd/chase/
+datasets/
+runs/
+markers_print/
+*.pt
+!aeroinspect/models/defects.pt

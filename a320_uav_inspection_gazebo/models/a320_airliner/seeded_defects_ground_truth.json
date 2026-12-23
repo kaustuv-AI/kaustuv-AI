@@ -1,0 +1,149 @@
+{
+  "frame": "aircraft body: fwd, right, up [m]; origin mid-fuselage on ground",
+  "defects": [
+    {
+      "id": 1,
+      "cls": "dent",
+      "zone": "Nose",
+      "part": "nose",
+      "size_m": 0.55,
+      "extent_m": [
+        0.608,
+        0.688
+      ],
+      "body_fru": [
+        17.0,
+        -0.5,
+        4.901
+      ],
+      "texture": "defect_01_dent.jpg",
+      "decal_side_m": 1.2100000000000002
+    },
+    {
+      "id": 2,
+      "cls": "crack",
+      "zone": "Nose",
+      "part": "nose",
+      "size_m": 0.6,
+      "extent_m": [
+        0.417,
+        0.257
+      ],
+      "body_fru": [
+        16.3,
+        0.7,
+        4.972
+      ],
+      "texture": "defect_02_crack.jpg",
+      "decal_side_m": 1.32
+    },
+    {
+      "id": 3,
+      "cls": "corrosion",
+      "zone": "Left Wing",
+      "part": "wing_left",
+      "size_m": 0.7,
+      "extent_m": [
+        0.553,
+        0.679
+      ],
+      "body_fru": [
+        -5.0,
+        -15.2,
+        2.775
+      ],
+      "texture": "defect_03_corrosion.jpg",
+      "decal_side_m": 1.54
+    },
+    {
+      "id": 4,
+      "cls": "missing_fastener",
+      "zone": "Left Wing",
+      "part": "wing_left",
+      "size_m": 0.3,
+      "extent_m": [
+        0.3,
+        0.3
+      ],
+      "body_fru": [
+        -6.4,
+        -16.6,
+        2.775
+      ],
+      "texture": "defect_04_missing_fastener.jpg",
+      "decal_side_m": 0.8
+    },
+    {
+      "id": 5,
+      "cls": "crack",
+      "zone": "Right Wing",
+      "part": "wing_right",
+      "size_m": 0.7,
+      "extent_m": [
+        0.342,
+        0.642
+      ],
+      "body_fru": [
+        -5.6,
+        15.8,
+        2.775
+      ],
+      "texture": "defect_05_crack.jpg",
+      "decal_side_m": 1.54
+    },
+    {
+      "id": 6,
+      "cls": "dent",
+      "zone": "Right Wing",
+      "part": "wing_right",
+      "size_m": 0.6,
+      "extent_m": [
+        0.765,
+        0.795
+      ],
+      "body_fru": [
+        -4.6,
+        14.6,
+        2.775
+      ],
+      "texture": "defect_06_dent.jpg",
+      "decal_side_m": 1.32
+    },
+    {
+      "id": 7,
+      "cls": "corrosion",
+      "zone": "Tail",
+      "part": "tailplane",
+      "size_m": 0.9,
+      "extent_m": [
+        1.091,
+        0.816
+      ],
+      "body_fru": [
+        -16.4,
+        -3.8,
+        4.625
+      ],
+      "texture": "defect_07_corrosion.jpg",
+      "decal_side_m": 1.9800000000000002
+    },
+    {
+      "id": 8,
+      "cls": "crack",
+      "zone": "Tail",
+      "part": "tailplane",
+      "size_m": 0.9,
+      "extent_m": [
+        0.233,
+        0.748
+      ],
+      "body_fru": [
+        -16.8,
+        4.2,
+        4.625
+      ],
+      "texture": "defect_08_crack.jpg",
+      "decal_side_m": 1.9800000000000002
+    }
+  ]
+}

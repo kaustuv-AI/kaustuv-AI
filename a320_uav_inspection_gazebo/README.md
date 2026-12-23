@@ -1,19 +1,133 @@
-# A320 UAV Camera Inspection: RRT* Path Planning + PD Control (GPS, PX4, Gazebo)
+# A320 UAV Visual Inspection: GPS-denied navigation, RRT* + PD control, YOLOv8 defect detection and reporting
 
-A quadcopter with a downward-looking camera inspects a parked Airbus A320. It flies
+A quadcopter with a downward-looking camera inspects a parked Airbus A320 **inside a hangar, without GPS**.
+It flies
 
 ```
 pad ──► Nose ──► Left Wing ──► Right Wing ──► Tail ──► Nose ──► pad
 ```
 
-The system works in three stages:
-- **RRT\* planning:** finds collision-free 3-D paths around the airframe, keeping at least 3 m from the aircraft.
-- **Smoothing and timing:** turns those paths into smooth, time-parametrised trajectories.
-- **Cascaded PD control (PD position + PD attitude):** makes the drone follow them. Targets are referenced to the aircraft's GPS position.
+The pipeline has five stages:
 
-Full theory, design and results: **[docs/TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md)**.
+1. **Navigation without GPS:** visual-inertial odometry (VIO) plus ArUco floor markers surveyed in the aircraft frame.
+   The vision bridge fuses them and feeds PX4's EKF2 as *external vision*, with GNSS and magnetometer switched off.
+2. **RRT\* path planning:** finds collision-free 3-D paths around the airframe with ≥ 3 m separation,
+   then smooths and time-parametrises them.
+3. **Cascaded PD control (PD position + PD attitude):** flies the trajectory in PX4 offboard mode. A reference governor
+   stops the trajectory if the tracking error grows.
+4. **YOLOv8 defect detection:** finds cracks, dents, corrosion and missing fasteners in the inspection photos.
+   Each detection is ray-cast from the photo pose onto a 3-D model of the A320 to get its zone, position on the
+   aircraft and approximate size.
+5. **AeroInspect web app and report:** inspector review (confirm / false positive), defect map, Word / HTML / CSV / ZIP report.
 
-## Results at a glance
+Everything runs offline on the drone's companion computer or a laptop, with no cloud API.
+Theory and design: **[docs/TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md)**. Real-drone guide:
+**[docs/FIELD_DEPLOYMENT.md](docs/FIELD_DEPLOYMENT.md)**.
+
+## Results at a glance: GPS-denied flight in Gazebo + PX4 (verification run)
+
+| | result |
+|---|---|
+| GNSS | **disabled** (`EKF2_GPS_CTRL=0`, `SYS_HAS_GPS=0`, magnetometer off) |
+| navigation error, VIO only (no markers) | grows to 2.6–3.3 m after 257 m (≈ 1 % of distance) |
+| navigation error, VIO + ArUco fixes (whole flight) | RMS 0.43 m, median 0.34 m |
+| navigation error at the 15 inspection photos | 0.13–0.54 m |
+| trajectory tracking RMS / max | 0.57 m / 1.16 m |
+| closest approach to the A320 (required ≥ 3 m) | **3.46 m ✔** |
+| seeded defects found (8 decals on nose, wings, tailplane) | **8 / 8**, 0 false findings |
+| defect position error on the aircraft | mean 0.37 m, max 0.57 m |
+| YOLOv8n speed (CPU, 1280x960 photos) | ~250 ms / photo |
+
+`results_gps_denied/`: `gps_denied_navigation.png` (VIO-only drift vs marker-corrected), 3-D / top-view / tracking
+figures, flight and bridge logs, ArUco detections. `sessions/<id>/report/`: the generated inspection report.
+
+> The included detector (`aeroinspect/models/defects.pt`) is trained on **synthetic** defect images
+> (val mAP50 0.87) only to prove the pipeline. Retrain it on the Roboflow aircraft-defect dataset before field
+> use (section D).
+
+---
+
+## PART D: GPS-denied inspection with YOLO and report (main deliverable)
+
+### D1. Extra packages
+
+```bash
+pip3 install -r requirements.txt
+```
+
+### D2. Fly the GPS-denied mission in Gazebo
+Terminal 1 starts Gazebo, PX4 with the GPS-denied airframe and the vision bridge. Wait for `Ready for takeoff!`:
+
+```bash
+cd ~/a320_uav_inspection_gazebo && NAV=vision PX4_DIR=~/PX4-Autopilot ./scripts/run_sim.sh
+```
+
+Terminal 2:
+
+```bash
+cd ~/a320_uav_inspection_gazebo && python3 mission/gps_denied_inspection.py --registration VT-SIM --inspector "Your name"
+```
+
+The mission:
+1. Waits for the EKF to align on the pad marker.
+2. Takes off in offboard mode and plans the RRT\* legs.
+3. Flies them with the PD controller and takes 3 photos at every view-point.
+4. Lands.
+5. Runs YOLO on all photos, locates every defect on the aircraft and writes the report to `sessions/<id>/report/`.
+
+Then:
+
+```bash
+python3 tools/plot_gps_denied.py
+```
+
+### D3. Inspection app (works with drone photos or any uploaded photos / videos)
+
+```bash
+python3 -m aeroinspect.app
+```
+
+Open http://localhost:5000. You can:
+- create an inspection (aircraft ID, registration, type, zone, inspector, hangar);
+- add media: drag in photos, a folder or videos (frames taken every 1 s), or tick *add sample images*;
+- run **Analyze all images**;
+- filter by defect type or critical only, and see the boxes on each photo;
+- review every finding (**Confirm** / **False +**);
+- download the **Word report**, HTML report, CSV or **ZIP**.
+
+UAV flight sessions also show the navigation data, the drone position for every photo and the defect map.
+The drone can push photos live with `POST /api/ingest` (photo + pose JSON).
+
+Command-line alternative:
+
+```bash
+python3 -m aeroinspect.pipeline --new path/to/photos_or_video
+```
+
+### D4. Train the detector on the Roboflow dataset
+Download *aircraft-defects-8plvs* version 2 from Roboflow in **YOLOv8** format and unzip it. Then (GPU recommended; free Google Colab works):
+
+```bash
+python3 tools/train_yolo.py --data path/to/data.yaml --model yolov8s.pt --epochs 100 --imgsz 1024
+```
+
+The best weights go to `aeroinspect/models/defects.pt` together with a model card (mAP, per-class AP) that
+appears in the report. Class names such as `Crack`, `Dent`, `missing-rivet` are mapped automatically. To regenerate
+the synthetic pipeline-test dataset: `python3 tools/make_synthetic_dataset.py`.
+
+### D5. Tests
+
+```bash
+python3 -m pytest tests -q
+```
+
+The 20 tests cover frames, the VIO-drift corrector, the ArUco localiser, ray-casting, severity and the report.
+
+---
+
+## Earlier stages: GPS version (outdoor apron)
+
+### Results at a glance (GPS / RTK)
 
 | | Python simulation (RTK, wind) | Gazebo + PX4 |
 |---|---|---|
@@ -46,13 +160,31 @@ uavinsp/                 the library
   plotting.py            all figures
   camera_capture.py      saves photos from the Gazebo camera
   px4.py                 MAVSDK import helper
+  vio.py                 VIO drift model, fiducial corrector (VIO frame -> aircraft frame), MAVLink ODOMETRY sender
+  aruco_localizer.py     absolute pose from ArUco floor markers (PnP + IMU tilt)
+  camera_model.py        pinhole camera, pixel -> ray, GSD; loads config/camera.json
+  surface_model.py       exact A320 surface (signed distance) for ray-casting defects onto the aircraft
+  gz_truth.py            simulator ground truth (evaluation only)
+aeroinspect/             inspection software (YOLO -> location on aircraft -> severity -> report)
+  detector.py            YOLOv8 wrapper (tiling for large photos, class-name mapping)
+  localize.py            detection box + photo pose -> zone, position on aircraft, size
+  severity.py            screening severity rules (editable: config/severity.json)
+  session.py             one inspection: media, detections, findings, ground-truth check
+  report.py              defect map, Word / HTML / CSV / ZIP report
+  pipeline.py            batch analysis (CLI)
+  app.py, templates/     AeroInspect web app (Flask)
+  models/defects.pt      trained detector + model card
+nav/vision_bridge.py     GPS-denied navigation: VIO + ArUco -> PX4 EKF2 external vision
+mission/gps_denied_inspection.py  PART D: GPS-denied RRT* + PD mission with photos + analysis
+px4/airframes/           PX4 airframe with GNSS off / external vision on
+config/                  fiducials.json (surveyed markers), camera.json (camera calibration)
 sim/run_python_sim.py    PART A: everything in Python (no PX4 needed)
 mission/rrt_pd_mission.py        PART B: RRT* + PD flying the PX4 drone in Gazebo
 mission/gps_inspection_mission.py  PART C: baseline GPS waypoint mission
 mission/plot_results.py          figures for PART C
 worlds/, models/         Gazebo world (apron, A320, pad, cameras) and drone/aircraft models
 scripts/run_sim.sh       starts Gazebo + PX4
-tools/                   model generator, camera recorder
+tools/                   A320/marker/dataset generators, YOLO training, figures
 tests/                   unit tests (pytest)
 docs/TECHNICAL_NOTES.md  theory, design decisions, results, viva questions
 ```

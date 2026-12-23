@@ -5,3 +5,9 @@ numpy
 pillow
 pytest
 # Gazebo camera bindings come from apt:  sudo apt install python3-gz-transport13 python3-gz-msgs10
+# GPS-denied navigation + AI inspection
+pymavlink
+opencv-contrib-python   # includes cv2.aruco
+ultralytics             # YOLOv8
+flask
+python-docx

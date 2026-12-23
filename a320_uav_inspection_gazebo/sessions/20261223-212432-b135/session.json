@@ -1,0 +1,2277 @@
+{
+  "id": "20261223-212432-b135",
+  "created": "2026-12-23 21:24:32",
+  "source": "drone",
+  "status": "ANALYSED",
+  "aircraft": {
+    "aircraft_id": "MSN-SIM-001",
+    "registration": "VT-SIM",
+    "type": "Airbus A320",
+    "zone": "Full aircraft (Nose, Wings, Tail)",
+    "inspector": "Simulation",
+    "date": "2026-12-23",
+    "location": "Hangar bay 1 (GPS-denied)",
+    "notes": ""
+  },
+  "navigation": {
+    "mode": "GPS-denied: visual-inertial odometry + ArUco fiducials -> PX4 EKF2 external vision",
+    "gnss": "disabled (EKF2_GPS_CTRL=0, SYS_HAS_GPS=0)",
+    "frame": "aircraft datum (ENU)",
+    "tracking_rms_m": 0.5729364320820345,
+    "tracking_max_m": 1.1646673449140905,
+    "min_clearance_m": 3.456914500699076,
+    "nav_error_rms_m": 0.5945638194829741,
+    "nav_error_max_m": 1.2027096525153669,
+    "true_min_clearance_m": 3.456914500699076,
+    "flight_time_s": 133.28,
+    "path_length_m": 250.37719530297105,
+    "required_separation_m": 3.0
+  },
+  "camera": {
+    "width": 1280,
+    "height": 960,
+    "hfov": 1.2217,
+    "mount": [
+      0.12,
+      0.0,
+      -0.13
+    ],
+    "dist": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "K": [
+      [
+        914.0443685627914,
+        0.0,
+        640.0
+      ],
+      [
+        0.0,
+        914.0443685627914,
+        480.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "settings": {
+    "conf": 0.4
+  },
+  "media": [
+    {
+      "id": "M0001",
+      "file": "media/M0001__01_nose_1.jpg",
+      "name": "_01_nose_1",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Nose",
+      "t": 28.579999999999984,
+      "pose": {
+        "p_enu": [
+          0.19420872628688812,
+          18.717655181884766,
+          9.038566589355469
+        ],
+        "euler_flu": [
+          -0.00547895095909309,
+          -0.0049092909191007835,
+          1.577524542694508
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          0.0668189695331991,
+          18.59944631795597,
+          9.070730032773497
+        ],
+        "euler_flu": [
+          -0.005551048070915763,
+          0.01096714535218563,
+          1.5976102411682553
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:25:31",
+      "meta": {},
+      "n_detections": 1
+    },
+    {
+      "id": "M0002",
+      "file": "media/M0002__01_nose_2.jpg",
+      "name": "_01_nose_2",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Nose",
+      "t": 29.78,
+      "pose": {
+        "p_enu": [
+          0.015411816537380219,
+          18.799819946289062,
+          9.004151344299316
+        ],
+        "euler_flu": [
+          0.010059881918016858,
+          -0.01638711886407069,
+          1.5692222000239124
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.17740794318933298,
+          18.760788043719888,
+          9.008317207241829
+        ],
+        "euler_flu": [
+          0.01187859523412118,
+          0.00021781760096793804,
+          1.5871050775080626
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:25:32",
+      "meta": {},
+      "n_detections": 1
+    },
+    {
+      "id": "M0003",
+      "file": "media/M0003__01_nose_3.jpg",
+      "name": "_01_nose_3",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Nose",
+      "t": 30.97999999999999,
+      "pose": {
+        "p_enu": [
+          -0.514674186706543,
+          18.267864227294922,
+          9.011093139648438
+        ],
+        "euler_flu": [
+          -0.09607847981738198,
+          -0.14350969508207265,
+          1.5231416182192887
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.6717007957403831,
+          18.24297817901004,
+          9.037812614002943
+        ],
+        "euler_flu": [
+          -0.09429789510595905,
+          -0.13087272484875528,
+          1.5390306160371283
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:25:34",
+      "meta": {},
+      "n_detections": 1
+    },
+    {
+      "id": "M0004",
+      "file": "media/M0004__02_left_wing_1.jpg",
+      "name": "_02_left_wing_1",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Left Wing",
+      "t": 47.639999999999986,
+      "pose": {
+        "p_enu": [
+          -17.859668731689453,
+          -6.3038740158081055,
+          8.96679973602295
+        ],
+        "euler_flu": [
+          0.009194223486281204,
+          -0.005380165367705264,
+          1.5710578756602502
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -17.75841389449675,
+          -6.226948063288275,
+          8.968598757945136
+        ],
+        "euler_flu": [
+          -0.010092236967752655,
+          -0.008915643136587622,
+          1.5766287337933822
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:25:50",
+      "meta": {},
+      "n_detections": 1
+    },
+    {
+      "id": "M0005",
+      "file": "media/M0005__02_left_wing_2.jpg",
+      "name": "_02_left_wing_2",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Left Wing",
+      "t": 48.84,
+      "pose": {
+        "p_enu": [
+          -17.96505355834961,
+          -6.490130424499512,
+          8.969196319580078
+        ],
+        "euler_flu": [
+          0.02184816370587355,
+          0.01633237737980465,
+          1.5749501738398706
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -17.920442325523197,
+          -6.492844638275735,
+          9.006453742005014
+        ],
+        "euler_flu": [
+          0.0027869792999016788,
+          0.015990271371832555,
+          1.5793252882924451
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:25:52",
+      "meta": {},
+      "n_detections": 2
+    },
+    {
+      "id": "M0006",
+      "file": "media/M0006__02_left_wing_3.jpg",
+      "name": "_02_left_wing_3",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Left Wing",
+      "t": 50.03999999999999,
+      "pose": {
+        "p_enu": [
+          -17.145614624023438,
+          -6.614235877990723,
+          8.96036148071289
+        ],
+        "euler_flu": [
+          0.17389476522322272,
+          -0.001074571130740505,
+          1.611346861748015
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -17.23842277290685,
+          -6.549967430667746,
+          9.091104568039507
+        ],
+        "euler_flu": [
+          0.1540460910819682,
+          0.002211597763733247,
+          1.6161181554299031
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:25:53",
+      "meta": {},
+      "n_detections": 2
+    },
+    {
+      "id": "M0007",
+      "file": "media/M0007__03_right_wing_1.jpg",
+      "name": "_03_right_wing_1",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Right Wing",
+      "t": 68.62,
+      "pose": {
+        "p_enu": [
+          17.74592399597168,
+          -6.408995628356934,
+          8.998550415039062
+        ],
+        "euler_flu": [
+          0.017900087727074528,
+          -0.009012398243450646,
+          1.5694026514241202
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          17.628931268326863,
+          -6.32652035455745,
+          9.01638155267645
+        ],
+        "euler_flu": [
+          0.017563281741952385,
+          -0.001366159297898943,
+          1.5678715867236699
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:12",
+      "meta": {},
+      "n_detections": 2
+    },
+    {
+      "id": "M0008",
+      "file": "media/M0008__03_right_wing_2.jpg",
+      "name": "_03_right_wing_2",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Right Wing",
+      "t": 69.82,
+      "pose": {
+        "p_enu": [
+          17.833459854125977,
+          -6.454472541809082,
+          9.00407886505127
+        ],
+        "euler_flu": [
+          -0.002328890940861985,
+          -0.0037390630861603887,
+          1.5702173367835435
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          17.791004513405177,
+          -6.381326749394565,
+          9.029840998875768
+        ],
+        "euler_flu": [
+          -0.0035445041663585155,
+          0.005338108086130013,
+          1.5696824249570305
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:13",
+      "meta": {},
+      "n_detections": 2
+    },
+    {
+      "id": "M0009",
+      "file": "media/M0009__03_right_wing_3.jpg",
+      "name": "_03_right_wing_3",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Right Wing",
+      "t": 71.01999999999998,
+      "pose": {
+        "p_enu": [
+          17.180614471435547,
+          -7.020538330078125,
+          9.419022560119629
+        ],
+        "euler_flu": [
+          -0.10607054371406159,
+          -0.06471861365466805,
+          1.521109909268424
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          17.21751350686955,
+          -6.85778316762783,
+          9.519994448811728
+        ],
+        "euler_flu": [
+          -0.10572826277154096,
+          -0.048710270747284325,
+          1.5193089118694671
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:14",
+      "meta": {},
+      "n_detections": 2
+    },
+    {
+      "id": "M0010",
+      "file": "media/M0010__04_tail_1.jpg",
+      "name": "_04_tail_1",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Tail",
+      "t": 84.19999999999999,
+      "pose": {
+        "p_enu": [
+          -0.07782270759344101,
+          -17.272205352783203,
+          16.460264205932617
+        ],
+        "euler_flu": [
+          0.02319958480103426,
+          -0.0017183987116641487,
+          1.5663422007948606
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.0035207169026315677,
+          -17.2656465511342,
+          16.999456413193414
+        ],
+        "euler_flu": [
+          -0.0029815454501756107,
+          0.005496595407976936,
+          1.5559701505580008
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:27",
+      "meta": {},
+      "n_detections": 3
+    },
+    {
+      "id": "M0011",
+      "file": "media/M0011__04_tail_2.jpg",
+      "name": "_04_tail_2",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Tail",
+      "t": 85.4,
+      "pose": {
+        "p_enu": [
+          -0.11602070927619934,
+          -17.244728088378906,
+          16.46984100341797
+        ],
+        "euler_flu": [
+          0.02948532116686679,
+          -0.010250033700443119,
+          1.5652328620830855
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.13607677843317817,
+          -17.234792430158603,
+          17.011500115777537
+        ],
+        "euler_flu": [
+          0.0034680971414266545,
+          -0.004248382543557022,
+          1.5557146434937934
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:29",
+      "meta": {},
+      "n_detections": 2
+    },
+    {
+      "id": "M0012",
+      "file": "media/M0012__04_tail_3.jpg",
+      "name": "_04_tail_3",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Tail",
+      "t": 86.6,
+      "pose": {
+        "p_enu": [
+          -0.2952348589897156,
+          -16.462705612182617,
+          16.561756134033203
+        ],
+        "euler_flu": [
+          -0.0013258139170268918,
+          0.146762962735443,
+          1.5784500957231893
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.3668237364207733,
+          -16.39122764372356,
+          17.0899290326515
+        ],
+        "euler_flu": [
+          -0.02586983663158074,
+          0.1543699384330073,
+          1.5638171326898729
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:30",
+      "meta": {},
+      "n_detections": 5
+    },
+    {
+      "id": "M0013",
+      "file": "media/M0013__05_nose_1.jpg",
+      "name": "_05_nose_1",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Nose",
+      "t": 105.94,
+      "pose": {
+        "p_enu": [
+          0.020619554445147514,
+          18.691865921020508,
+          9.03704833984375
+        ],
+        "euler_flu": [
+          0.0072931670338715225,
+          0.0009357420255383281,
+          1.5748672884125028
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.10223019812733328,
+          18.6225429104686,
+          9.042621440175987
+        ],
+        "euler_flu": [
+          -0.0061546172329317765,
+          0.009615186366828706,
+          1.578892039973981
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:49",
+      "meta": {},
+      "n_detections": 1
+    },
+    {
+      "id": "M0014",
+      "file": "media/M0014__05_nose_2.jpg",
+      "name": "_05_nose_2",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Nose",
+      "t": 107.13999999999999,
+      "pose": {
+        "p_enu": [
+          -0.0863940641283989,
+          18.80971336364746,
+          8.984660148620605
+        ],
+        "euler_flu": [
+          0.02200989456604162,
+          -0.016697378171362222,
+          1.5700695337487314
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.22586044837846297,
+          18.777032870299465,
+          9.00060245748512
+        ],
+        "euler_flu": [
+          0.009827449908789919,
+          -0.009276578858472065,
+          1.573388041666491
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:51",
+      "meta": {},
+      "n_detections": 1
+    },
+    {
+      "id": "M0015",
+      "file": "media/M0015__05_nose_3.jpg",
+      "name": "_05_nose_3",
+      "width": 1280,
+      "height": 960,
+      "viewpoint": "Nose",
+      "t": 108.34,
+      "pose": {
+        "p_enu": [
+          -0.3167135715484619,
+          17.97320556640625,
+          8.989843368530273
+        ],
+        "euler_flu": [
+          -0.017006200828081332,
+          -0.1200785463436614,
+          1.5504325612269574
+        ],
+        "source": "PX4 EKF2 (VIO + ArUco)"
+      },
+      "truth_pose": {
+        "p_enu": [
+          -0.4287769567338947,
+          18.02185516493887,
+          9.121265836926227
+        ],
+        "euler_flu": [
+          -0.028431501774404892,
+          -0.10954407188575895,
+          1.5557667851766546
+        ]
+      },
+      "analysed": true,
+      "added": "2026-12-23 21:26:52",
+      "meta": {},
+      "n_detections": 2
+    }
+  ],
+  "detections": [
+    {
+      "id": "D0001",
+      "media_id": "M0001",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.5163,
+      "box": [
+        456.2,
+        803.6,
+        590.0,
+        909.9
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          -0.2864183034984655,
+          17.199856256421636,
+          4.883483152376459
+        ],
+        "body_fru": [
+          17.199856256421636,
+          -0.2864183034984655,
+          4.883483152376459
+        ],
+        "range_m": 4.372808342438469,
+        "gsd_mm": 4.784021971837216,
+        "size_mm": [
+          639.843083173286,
+          526.6666770699812
+        ],
+        "description": "1.6 m aft of nose tip, centre-line, 4.9 m above ground",
+        "incidence_deg": 15.121471427140785
+      },
+      "zone": "Nose",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~640 mm, depth must be measured; confidence 52%: confirm visually",
+      "review": true,
+      "crop": "crops/D0001_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0002",
+      "media_id": "M0002",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.5495,
+      "box": [
+        501.7,
+        872.4,
+        629.9,
+        959.8
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          -0.3485025217182921,
+          17.10467733509,
+          4.903207378525087
+        ],
+        "body_fru": [
+          17.10467733509,
+          -0.3485025217182921,
+          4.903207378525087
+        ],
+        "range_m": 4.383863477431112,
+        "gsd_mm": 4.796116718408464,
+        "size_mm": [
+          614.6767762932654,
+          437.4843188498053
+        ],
+        "description": "1.7 m aft of nose tip, 0.3 m left of centre, 4.9 m above ground",
+        "incidence_deg": 16.649102142933668
+      },
+      "zone": "Nose",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~615 mm, depth must be measured; confidence 55%: confirm visually",
+      "review": true,
+      "crop": "crops/D0002_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0003",
+      "media_id": "M0003",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.4137,
+      "box": [
+        584.9,
+        786.9,
+        713.8,
+        898.1
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          -0.1276259163388752,
+          17.406329448579463,
+          4.82635278640797
+        ],
+        "body_fru": [
+          17.406329448579463,
+          -0.1276259163388752,
+          4.82635278640797
+        ],
+        "range_m": 4.210426459566433,
+        "gsd_mm": 4.606369892291713,
+        "size_mm": [
+          593.9506870177302,
+          516.7947714367275
+        ],
+        "description": "1.4 m aft of nose tip, centre-line, 4.8 m above ground",
+        "incidence_deg": 7.6027530985202345
+      },
+      "zone": "Nose",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~594 mm, depth must be measured; confidence 41%: confirm visually",
+      "review": true,
+      "crop": "crops/D0003_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0004",
+      "media_id": "M0004",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.8697,
+      "box": [
+        968.9,
+        277.3,
+        1051.5,
+        372.0
+      ],
+      "loc": {
+        "zone": "Left Wing",
+        "part": "wing_left",
+        "on_aircraft": true,
+        "point_enu": [
+          -15.471644558764718,
+          -5.123512343511989,
+          2.783164357484737
+        ],
+        "body_fru": [
+          -5.123512343511989,
+          -15.471644558764718,
+          2.783164357484737
+        ],
+        "range_m": 6.594377635911024,
+        "gsd_mm": 7.214504965748843,
+        "size_mm": [
+          595.9681326173943,
+          744.1971384519196
+        ],
+        "description": "23.9 m aft of nose tip, 15.5 m left of centre, 2.8 m above ground",
+        "incidence_deg": 23.35033688779196
+      },
+      "zone": "Left Wing",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~4435 cm2",
+      "review": false,
+      "crop": "crops/D0004_corrosion.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0005",
+      "media_id": "M0005",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.8955,
+      "box": [
+        1012.6,
+        214.0,
+        1096.8,
+        312.4
+      ],
+      "loc": {
+        "zone": "Left Wing",
+        "part": "wing_left",
+        "on_aircraft": true,
+        "point_enu": [
+          -15.391636870158845,
+          -5.041749735385317,
+          2.776245150670058
+        ],
+        "body_fru": [
+          -5.041749735385317,
+          -15.391636870158845,
+          2.776245150670058
+        ],
+        "range_m": 6.719087713206004,
+        "gsd_mm": 7.3509426284971715,
+        "size_mm": [
+          619.3689616989889,
+          802.389534893421
+        ],
+        "description": "23.8 m aft of nose tip, 15.4 m left of centre, 2.8 m above ground",
+        "incidence_deg": 25.569435257894618
+      },
+      "zone": "Left Wing",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~4970 cm2",
+      "review": false,
+      "crop": "crops/D0005_corrosion.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0006",
+      "media_id": "M0005",
+      "cls": "missing_fastener",
+      "label": "Missing Fastener",
+      "raw_cls": "missing_fastener",
+      "conf": 0.4086,
+      "box": [
+        839.7,
+        455.3,
+        854.6,
+        470.1
+      ],
+      "loc": {
+        "zone": "Left Wing",
+        "part": "wing_left",
+        "on_aircraft": true,
+        "point_enu": [
+          -16.735305450882247,
+          -6.351848955883523,
+          2.7836461719304886
+        ],
+        "body_fru": [
+          -6.351848955883523,
+          -16.735305450882247,
+          2.7836461719304886
+        ],
+        "range_m": 6.17798023066774,
+        "gsd_mm": 6.758950050074441,
+        "size_mm": [
+          100.62271377648054,
+          102.40742610929505
+        ],
+        "description": "25.1 m aft of nose tip, 16.7 m left of centre, 2.8 m above ground",
+        "incidence_deg": 11.51472523282403
+      },
+      "zone": "Left Wing",
+      "severity": "HIGH",
+      "reason": "missing fastener: base HIGH; confidence 41%: confirm visually",
+      "review": true,
+      "crop": "crops/D0006_missing_fastener.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0007",
+      "media_id": "M0006",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.9112,
+      "box": [
+        996.5,
+        234.0,
+        1087.8,
+        331.1
+      ],
+      "loc": {
+        "zone": "Left Wing",
+        "part": "wing_left",
+        "on_aircraft": true,
+        "point_enu": [
+          -15.738391155874943,
+          -5.196273267753093,
+          2.7770828632756333
+        ],
+        "body_fru": [
+          -5.196273267753093,
+          -15.738391155874943,
+          2.7770828632756333
+        ],
+        "range_m": 6.357078236415356,
+        "gsd_mm": 6.954890216555881,
+        "size_mm": [
+          634.7254227079151,
+          709.0366888670098
+        ],
+        "description": "24.0 m aft of nose tip, 15.7 m left of centre, 2.8 m above ground",
+        "incidence_deg": 17.722969647770803
+      },
+      "zone": "Left Wing",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~4500 cm2",
+      "review": false,
+      "crop": "crops/D0007_corrosion.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0008",
+      "media_id": "M0006",
+      "cls": "missing_fastener",
+      "label": "Missing Fastener",
+      "raw_cls": "missing_fastener",
+      "conf": 0.537,
+      "box": [
+        809.8,
+        469.1,
+        824.2,
+        482.9
+      ],
+      "loc": {
+        "zone": "Left Wing",
+        "part": "wing_left",
+        "on_aircraft": true,
+        "point_enu": [
+          -17.06894486681443,
+          -6.458279143637743,
+          2.775049563634843
+        ],
+        "body_fru": [
+          -6.458279143637743,
+          -17.06894486681443,
+          2.775049563634843
+        ],
+        "range_m": 6.058406468119604,
+        "gsd_mm": 6.628131714924968,
+        "size_mm": [
+          95.16369237235473,
+          91.24216007637207
+        ],
+        "description": "25.2 m aft of nose tip, 17.1 m left of centre, 2.8 m above ground",
+        "incidence_deg": 1.0435919248142607
+      },
+      "zone": "Left Wing",
+      "severity": "HIGH",
+      "reason": "missing fastener: base HIGH; confidence 54%: confirm visually",
+      "review": true,
+      "crop": "crops/D0008_missing_fastener.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0009",
+      "media_id": "M0007",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.781,
+      "box": [
+        362.0,
+        344.9,
+        412.5,
+        442.7
+      ],
+      "loc": {
+        "zone": "Right Wing",
+        "part": "wing_right",
+        "on_aircraft": true,
+        "point_enu": [
+          15.940719978376205,
+          -5.6523859905106475,
+          2.7777907589499033
+        ],
+        "body_fru": [
+          -5.6523859905106475,
+          15.940719978376205,
+          2.7777907589499033
+        ],
+        "range_m": 6.384794847158656,
+        "gsd_mm": 6.985213263988339,
+        "size_mm": [
+          352.82489555335627,
+          716.1413165394071
+        ],
+        "description": "24.4 m aft of nose tip, 15.9 m right of centre, 2.8 m above ground",
+        "incidence_deg": 17.42283713250771
+      },
+      "zone": "Right Wing",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~716 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0009_crack.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0010",
+      "media_id": "M0007",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.6358,
+      "box": [
+        163.9,
+        190.0,
+        267.8,
+        310.3
+      ],
+      "loc": {
+        "zone": "Right Wing",
+        "part": "wing_right",
+        "on_aircraft": true,
+        "point_enu": [
+          14.778427892930793,
+          -4.679830043771294,
+          2.777085032734049
+        ],
+        "body_fru": [
+          -4.679830043771294,
+          14.778427892930793,
+          2.777085032734049
+        ],
+        "range_m": 6.964073960597483,
+        "gsd_mm": 7.618967087503124,
+        "size_mm": [
+          791.3151105990443,
+          1047.8810941476297
+        ],
+        "description": "23.5 m aft of nose tip, 14.8 m right of centre, 2.8 m above ground",
+        "incidence_deg": 28.971874194871194
+      },
+      "zone": "Right Wing",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~1048 mm, depth must be measured",
+      "review": false,
+      "crop": "crops/D0010_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0011",
+      "media_id": "M0008",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.7592,
+      "box": [
+        313.7,
+        338.6,
+        363.5,
+        431.8
+      ],
+      "loc": {
+        "zone": "Right Wing",
+        "part": "wing_right",
+        "on_aircraft": true,
+        "point_enu": [
+          15.83908063806972,
+          -5.678033073739293,
+          2.7790381749618245
+        ],
+        "body_fru": [
+          -5.678033073739293,
+          15.83908063806972,
+          2.7790381749618245
+        ],
+        "range_m": 6.447039382226323,
+        "gsd_mm": 7.053311200159137,
+        "size_mm": [
+          351.1166211836055,
+          695.0251440390375
+        ],
+        "description": "24.5 m aft of nose tip, 15.8 m right of centre, 2.8 m above ground",
+        "incidence_deg": 19.00832016078262
+      },
+      "zone": "Right Wing",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~695 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0011_crack.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0012",
+      "media_id": "M0008",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.6347,
+      "box": [
+        116.0,
+        179.8,
+        212.8,
+        298.4
+      ],
+      "loc": {
+        "zone": "Right Wing",
+        "part": "wing_right",
+        "on_aircraft": true,
+        "point_enu": [
+          14.677339632554617,
+          -4.702863101478938,
+          2.7778596690154505
+        ],
+        "body_fru": [
+          -4.702863101478938,
+          14.677339632554617,
+          2.7778596690154505
+        ],
+        "range_m": 7.056443002794049,
+        "gsd_mm": 7.720022403167728,
+        "size_mm": [
+          747.4040927621483,
+          1060.4166825885593
+        ],
+        "description": "23.5 m aft of nose tip, 14.7 m right of centre, 2.8 m above ground",
+        "incidence_deg": 30.23286044874359
+      },
+      "zone": "Right Wing",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~1060 mm, depth must be measured",
+      "review": false,
+      "crop": "crops/D0012_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0013",
+      "media_id": "M0009",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.7751,
+      "box": [
+        167.3,
+        176.5,
+        260.4,
+        283.6
+      ],
+      "loc": {
+        "zone": "Right Wing",
+        "part": "wing_right",
+        "on_aircraft": true,
+        "point_enu": [
+          15.034677110472671,
+          -4.616983440967657,
+          2.7832753471057625
+        ],
+        "body_fru": [
+          -4.616983440967657,
+          15.034677110472671,
+          2.7832753471057625
+        ],
+        "range_m": 7.232708535140275,
+        "gsd_mm": 7.912863733860874,
+        "size_mm": [
+          736.7572085726457,
+          940.5243028845806
+        ],
+        "description": "23.4 m aft of nose tip, 15.0 m right of centre, 2.8 m above ground",
+        "incidence_deg": 25.74960921093685
+      },
+      "zone": "Right Wing",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~941 mm, depth must be measured",
+      "review": false,
+      "crop": "crops/D0013_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0014",
+      "media_id": "M0009",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.6844,
+      "box": [
+        359.4,
+        313.0,
+        412.9,
+        402.5
+      ],
+      "loc": {
+        "zone": "Right Wing",
+        "part": "wing_right",
+        "on_aircraft": true,
+        "point_enu": [
+          16.1697219905912,
+          -5.555018181020399,
+          2.776191018932309
+        ],
+        "body_fru": [
+          -5.555018181020399,
+          16.1697219905912,
+          2.776191018932309
+        ],
+        "range_m": 6.7368440446587385,
+        "gsd_mm": 7.37036874397191,
+        "size_mm": [
+          394.4658779427544,
+          681.8356566264226
+        ],
+        "description": "24.3 m aft of nose tip, 16.2 m right of centre, 2.8 m above ground",
+        "incidence_deg": 14.522607388404175
+      },
+      "zone": "Right Wing",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~682 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0014_crack.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0015",
+      "media_id": "M0010",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.8584,
+      "box": [
+        312.9,
+        393.0,
+        399.8,
+        452.2
+      ],
+      "loc": {
+        "zone": "Tail",
+        "part": "tailplane",
+        "on_aircraft": true,
+        "point_enu": [
+          -4.008711083177785,
+          -16.37383434726355,
+          4.628684458670433
+        ],
+        "body_fru": [
+          -16.37383434726355,
+          -4.008711083177785,
+          4.628684458670433
+        ],
+        "range_m": 12.368124510311578,
+        "gsd_mm": 13.531208041638882,
+        "size_mm": [
+          1176.1794468586538,
+          846.1304719550037
+        ],
+        "description": "35.2 m aft of nose tip, 4.0 m left of centre, 4.6 m above ground",
+        "incidence_deg": 18.892567445763977
+      },
+      "zone": "Tail",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~9952 cm2",
+      "review": false,
+      "crop": "crops/D0015_corrosion.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0016",
+      "media_id": "M0010",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.6103,
+      "box": [
+        187.9,
+        713.3,
+        237.0,
+        763.4
+      ],
+      "loc": {
+        "zone": "Ground / apron",
+        "part": "ground",
+        "on_aircraft": false,
+        "point_enu": [
+          -8.202139526653768,
+          -21.7526923532045,
+          0.0
+        ],
+        "body_fru": [
+          -21.7526923532045,
+          -8.202139526653768,
+          0.0
+        ],
+        "range_m": 18.81000505226334,
+        "gsd_mm": 20.57887527039795,
+        "size_mm": [
+          1009.2422286045029,
+          1030.4283967333747
+        ],
+        "description": "40.5 m aft of nose tip, 8.2 m left of centre, 0.0 m above ground",
+        "incidence_deg": 0.0
+      },
+      "zone": "Ground / apron",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~10400 cm2",
+      "review": false,
+      "crop": "crops/D0016_corrosion.jpg",
+      "status": "OFF_AIRCRAFT"
+    },
+    {
+      "id": "D0017",
+      "media_id": "M0010",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.4205,
+      "box": [
+        1041.2,
+        696.9,
+        1088.9,
+        746.4
+      ],
+      "loc": {
+        "zone": "Ground / apron",
+        "part": "ground",
+        "on_aircraft": false,
+        "point_enu": [
+          7.035568756809433,
+          -21.425905666419055,
+          0.0
+        ],
+        "body_fru": [
+          -21.425905666419055,
+          7.035568756809433,
+          0.0
+        ],
+        "range_m": 18.319049324525675,
+        "gsd_mm": 20.0417506573886,
+        "size_mm": [
+          955.8192725627243,
+          993.4122340619228
+        ],
+        "description": "40.2 m aft of nose tip, 7.0 m right of centre, 0.0 m above ground",
+        "incidence_deg": 0.0
+      },
+      "zone": "Ground / apron",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~9495 cm2; confidence 42%: confirm visually",
+      "review": true,
+      "crop": "crops/D0017_corrosion.jpg",
+      "status": "OFF_AIRCRAFT"
+    },
+    {
+      "id": "D0018",
+      "media_id": "M0011",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.8401,
+      "box": [
+        340.7,
+        391.4,
+        419.4,
+        448.2
+      ],
+      "loc": {
+        "zone": "Tail",
+        "part": "tailplane",
+        "on_aircraft": true,
+        "point_enu": [
+          -3.824070325174112,
+          -16.20329261994664,
+          4.628845900635568
+        ],
+        "body_fru": [
+          -16.20329261994664,
+          -3.824070325174112,
+          4.628845900635568
+        ],
+        "range_m": 12.318704965461736,
+        "gsd_mm": 13.477141142318068,
+        "size_mm": [
+          1060.4850113743994,
+          805.2174543900959
+        ],
+        "description": "35.0 m aft of nose tip, 3.8 m left of centre, 4.6 m above ground",
+        "incidence_deg": 18.05254870777563
+      },
+      "zone": "Tail",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~8539 cm2",
+      "review": false,
+      "crop": "crops/D0018_corrosion.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0019",
+      "media_id": "M0011",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.5502,
+      "box": [
+        955.7,
+        412.1,
+        976.1,
+        474.0
+      ],
+      "loc": {
+        "zone": "Tail",
+        "part": "tailplane",
+        "on_aircraft": true,
+        "point_enu": [
+          3.6755234088260416,
+          -16.55519703027072,
+          4.631498449825692
+        ],
+        "body_fru": [
+          -16.55519703027072,
+          3.6755234088260416,
+          4.631498449825692
+        ],
+        "range_m": 12.32226309588176,
+        "gsd_mm": 13.481033875036962,
+        "size_mm": [
+          274.6513806936088,
+          877.6064594963208
+        ],
+        "description": "35.3 m aft of nose tip, 3.7 m right of centre, 4.6 m above ground",
+        "incidence_deg": 18.142891112294944
+      },
+      "zone": "Tail",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~878 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0019_crack.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0020",
+      "media_id": "M0012",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.881,
+      "box": [
+        328.8,
+        325.5,
+        415.6,
+        393.4
+      ],
+      "loc": {
+        "zone": "Tail",
+        "part": "tailplane",
+        "on_aircraft": true,
+        "point_enu": [
+          -3.702065898538896,
+          -16.574027593688733,
+          4.627881364361741
+        ],
+        "body_fru": [
+          -16.574027593688733,
+          -3.702065898538896,
+          4.627881364361741
+        ],
+        "range_m": 12.271814870695605,
+        "gsd_mm": 13.42584155952007,
+        "size_mm": [
+          1165.9578029696074,
+          948.5791301069946
+        ],
+        "description": "35.4 m aft of nose tip, 3.7 m left of centre, 4.6 m above ground",
+        "incidence_deg": 16.146736467284985
+      },
+      "zone": "Tail",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~11060 cm2",
+      "review": false,
+      "crop": "crops/D0020_corrosion.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0021",
+      "media_id": "M0012",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.6177,
+      "box": [
+        944.0,
+        358.1,
+        964.1,
+        417.4
+      ],
+      "loc": {
+        "zone": "Tail",
+        "part": "tailplane",
+        "on_aircraft": true,
+        "point_enu": [
+          3.7590791302109157,
+          -16.87634583065381,
+          4.630146591625426
+        ],
+        "body_fru": [
+          -16.87634583065381,
+          3.7590791302109157,
+          4.630146591625426
+        ],
+        "range_m": 12.47408542113102,
+        "gsd_mm": 13.647133388880015,
+        "size_mm": [
+          273.830597720993,
+          856.9356189920578
+        ],
+        "description": "35.7 m aft of nose tip, 3.8 m right of centre, 4.6 m above ground",
+        "incidence_deg": 19.126858028612638
+      },
+      "zone": "Tail",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~857 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0021_crack.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0022",
+      "media_id": "M0012",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.5562,
+      "box": [
+        1195.1,
+        877.6,
+        1243.0,
+        918.5
+      ],
+      "loc": {
+        "zone": "Ground / apron",
+        "part": "ground",
+        "on_aircraft": false,
+        "point_enu": [
+          11.093318076888472,
+          -26.938392577127306,
+          0.0
+        ],
+        "body_fru": [
+          -26.938392577127306,
+          11.093318076888472,
+          0.0
+        ],
+        "range_m": 22.605827841845407,
+        "gsd_mm": 24.731652662977346,
+        "size_mm": [
+          1184.522987333391,
+          1012.6995889373105
+        ],
+        "description": "45.7 m aft of nose tip, 11.1 m right of centre, 0.0 m above ground",
+        "incidence_deg": 0.0
+      },
+      "zone": "Ground / apron",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~1185 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0022_crack.jpg",
+      "status": "OFF_AIRCRAFT"
+    },
+    {
+      "id": "D0023",
+      "media_id": "M0012",
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "raw_cls": "corrosion",
+      "conf": 0.5551,
+      "box": [
+        39.1,
+        903.4,
+        92.1,
+        951.9
+      ],
+      "loc": {
+        "zone": "Ground / apron",
+        "part": "ground",
+        "on_aircraft": false,
+        "point_enu": [
+          -11.416498355209738,
+          -27.722753654117334,
+          0.0
+        ],
+        "body_fru": [
+          -27.722753654117334,
+          -11.416498355209738,
+          0.0
+        ],
+        "range_m": 22.85137380364854,
+        "gsd_mm": 25.000289471264036,
+        "size_mm": [
+          1325.720306194262,
+          1211.8945253471911
+        ],
+        "description": "46.5 m aft of nose tip, 11.4 m left of centre, 0.0 m above ground",
+        "incidence_deg": 0.0
+      },
+      "zone": "Ground / apron",
+      "severity": "HIGH",
+      "reason": "corrosion: base MEDIUM; area ~16066 cm2",
+      "review": false,
+      "crop": "crops/D0023_corrosion.jpg",
+      "status": "OFF_AIRCRAFT"
+    },
+    {
+      "id": "D0024",
+      "media_id": "M0012",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.5467,
+      "box": [
+        1024.0,
+        604.7,
+        1071.3,
+        651.2
+      ],
+      "loc": {
+        "zone": "Ground / apron",
+        "part": "ground",
+        "on_aircraft": false,
+        "point_enu": [
+          7.353852098048449,
+          -21.51492274993099,
+          0.0
+        ],
+        "body_fru": [
+          -21.51492274993099,
+          7.353852098048449,
+          0.0
+        ],
+        "range_m": 18.829017353618745,
+        "gsd_mm": 20.59967546567217,
+        "size_mm": [
+          974.3505677168932,
+          958.6845547589908
+        ],
+        "description": "40.3 m aft of nose tip, 7.4 m right of centre, 0.0 m above ground",
+        "incidence_deg": 0.0
+      },
+      "zone": "Ground / apron",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~974 mm > 25 mm; confidence 55%: confirm visually",
+      "review": true,
+      "crop": "crops/D0024_crack.jpg",
+      "status": "OFF_AIRCRAFT"
+    },
+    {
+      "id": "D0025",
+      "media_id": "M0013",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.4766,
+      "box": [
+        480.4,
+        809.7,
+        610.4,
+        925.8
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          -0.41949089356984176,
+          17.100421204362867,
+          4.890645165831678
+        ],
+        "body_fru": [
+          17.100421204362867,
+          -0.41949089356984176,
+          4.890645165831678
+        ],
+        "range_m": 4.387672018783387,
+        "gsd_mm": 4.800283410402052,
+        "size_mm": [
+          624.1259111108583,
+          588.9898160898179
+        ],
+        "description": "1.7 m aft of nose tip, 0.4 m left of centre, 4.9 m above ground",
+        "incidence_deg": 18.834009999444994
+      },
+      "zone": "Nose",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~624 mm, depth must be measured; confidence 48%: confirm visually",
+      "review": true,
+      "crop": "crops/D0025_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0026",
+      "media_id": "M0014",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.4814,
+      "box": [
+        510.4,
+        894.0,
+        670.8,
+        960.0
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          -0.3892815759782058,
+          17.077226004537142,
+          4.903653674119813
+        ],
+        "body_fru": [
+          17.077226004537142,
+          -0.3892815759782058,
+          4.903653674119813
+        ],
+        "range_m": 4.376808141237077,
+        "gsd_mm": 4.788397906897019,
+        "size_mm": [
+          767.9293774577185,
+          330.9436901440492
+        ],
+        "description": "1.7 m aft of nose tip, 0.4 m left of centre, 4.9 m above ground",
+        "incidence_deg": 17.37050360432608
+      },
+      "zone": "Nose",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~768 mm, depth must be measured; confidence 48%: confirm visually",
+      "review": true,
+      "crop": "crops/D0026_dent.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0027",
+      "media_id": "M0015",
+      "cls": "crack",
+      "label": "Crack",
+      "raw_cls": "crack",
+      "conf": 0.901,
+      "box": [
+        853.1,
+        875.7,
+        938.8,
+        930.1
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          0.8063072308473189,
+          16.773347142601235,
+          4.85211241542516
+        ],
+        "body_fru": [
+          16.773347142601235,
+          0.8063072308473189,
+          4.85211241542516
+        ],
+        "range_m": 4.383601239676022,
+        "gsd_mm": 4.795829820130756,
+        "size_mm": [
+          410.99769798626915,
+          332.6432622967776
+        ],
+        "description": "2.0 m aft of nose tip, 0.8 m right of centre, 4.9 m above ground",
+        "incidence_deg": 38.29604854176379
+      },
+      "zone": "Nose",
+      "severity": "CRITICAL",
+      "reason": "crack: base HIGH; length ~411 mm > 25 mm",
+      "review": false,
+      "crop": "crops/D0027_crack.jpg",
+      "status": "OPEN"
+    },
+    {
+      "id": "D0028",
+      "media_id": "M0015",
+      "cls": "dent",
+      "label": "Dent",
+      "raw_cls": "dent",
+      "conf": 0.474,
+      "box": [
+        559.9,
+        703.9,
+        691.8,
+        813.1
+      ],
+      "loc": {
+        "zone": "Nose",
+        "part": "nose",
+        "on_aircraft": true,
+        "point_enu": [
+          -0.3204997068305895,
+          17.386623239004734,
+          4.8107507463643255
+        ],
+        "body_fru": [
+          17.386623239004734,
+          -0.3204997068305895,
+          4.8107507463643255
+        ],
+        "range_m": 4.127923986226157,
+        "gsd_mm": 4.516108985734191,
+        "size_mm": [
+          595.8297959515903,
+          509.7783522045967
+        ],
+        "description": "1.4 m aft of nose tip, 0.3 m left of centre, 4.8 m above ground",
+        "incidence_deg": 14.71829541659113
+      },
+      "zone": "Nose",
+      "severity": "HIGH",
+      "reason": "dent: base MEDIUM; diameter ~596 mm, depth must be measured; confidence 47%: confirm visually",
+      "review": true,
+      "crop": "crops/D0028_dent.jpg",
+      "status": "OPEN"
+    }
+  ],
+  "findings": [
+    {
+      "cls": "crack",
+      "label": "Crack",
+      "conf": 0.901,
+      "severity": "CRITICAL",
+      "zone": "Nose",
+      "reason": "crack: base HIGH; length ~411 mm > 25 mm",
+      "review": false,
+      "point_enu": [
+        0.8063072308473189,
+        16.773347142601235,
+        4.85211241542516
+      ],
+      "body_fru": [
+        16.773347142601235,
+        0.8063072308473189,
+        4.85211241542516
+      ],
+      "description": "2.0 m aft of nose tip, 0.8 m right of centre, 4.9 m above ground",
+      "size_mm": [
+        410.99769798626915,
+        332.6432622967776
+      ],
+      "best": "D0027",
+      "crop": "crops/D0027_crack.jpg",
+      "detections": [
+        "D0027"
+      ],
+      "media": [
+        "M0015"
+      ],
+      "status": "OPEN",
+      "id": "F001"
+    },
+    {
+      "cls": "crack",
+      "label": "Crack",
+      "conf": 0.781,
+      "severity": "CRITICAL",
+      "zone": "Right Wing",
+      "reason": "crack: base HIGH; length ~716 mm > 25 mm",
+      "review": false,
+      "point_enu": [
+        15.940719978376205,
+        -5.6523859905106475,
+        2.7777907589499033
+      ],
+      "body_fru": [
+        -5.6523859905106475,
+        15.940719978376205,
+        2.7777907589499033
+      ],
+      "description": "24.4 m aft of nose tip, 15.9 m right of centre, 2.8 m above ground",
+      "size_mm": [
+        352.82489555335627,
+        716.1413165394071
+      ],
+      "best": "D0009",
+      "crop": "crops/D0009_crack.jpg",
+      "detections": [
+        "D0009",
+        "D0011",
+        "D0014"
+      ],
+      "media": [
+        "M0007",
+        "M0008",
+        "M0009"
+      ],
+      "status": "OPEN",
+      "id": "F002"
+    },
+    {
+      "cls": "crack",
+      "label": "Crack",
+      "conf": 0.6177,
+      "severity": "CRITICAL",
+      "zone": "Tail",
+      "reason": "crack: base HIGH; length ~857 mm > 25 mm",
+      "review": false,
+      "point_enu": [
+        3.7590791302109157,
+        -16.87634583065381,
+        4.630146591625426
+      ],
+      "body_fru": [
+        -16.87634583065381,
+        3.7590791302109157,
+        4.630146591625426
+      ],
+      "description": "35.7 m aft of nose tip, 3.8 m right of centre, 4.6 m above ground",
+      "size_mm": [
+        273.830597720993,
+        856.9356189920578
+      ],
+      "best": "D0021",
+      "crop": "crops/D0021_crack.jpg",
+      "detections": [
+        "D0021",
+        "D0019"
+      ],
+      "media": [
+        "M0011",
+        "M0012"
+      ],
+      "status": "OPEN",
+      "id": "F003"
+    },
+    {
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "conf": 0.9112,
+      "severity": "HIGH",
+      "zone": "Left Wing",
+      "reason": "corrosion: base MEDIUM; area ~4500 cm2",
+      "review": false,
+      "point_enu": [
+        -15.738391155874943,
+        -5.196273267753093,
+        2.7770828632756333
+      ],
+      "body_fru": [
+        -5.196273267753093,
+        -15.738391155874943,
+        2.7770828632756333
+      ],
+      "description": "24.0 m aft of nose tip, 15.7 m left of centre, 2.8 m above ground",
+      "size_mm": [
+        634.7254227079151,
+        709.0366888670098
+      ],
+      "best": "D0007",
+      "crop": "crops/D0007_corrosion.jpg",
+      "detections": [
+        "D0007",
+        "D0005",
+        "D0004"
+      ],
+      "media": [
+        "M0004",
+        "M0005",
+        "M0006"
+      ],
+      "status": "OPEN",
+      "id": "F004"
+    },
+    {
+      "cls": "missing_fastener",
+      "label": "Missing Fastener",
+      "conf": 0.537,
+      "severity": "HIGH",
+      "zone": "Left Wing",
+      "reason": "missing fastener: base HIGH; confidence 54%: confirm visually",
+      "review": true,
+      "point_enu": [
+        -17.06894486681443,
+        -6.458279143637743,
+        2.775049563634843
+      ],
+      "body_fru": [
+        -6.458279143637743,
+        -17.06894486681443,
+        2.775049563634843
+      ],
+      "description": "25.2 m aft of nose tip, 17.1 m left of centre, 2.8 m above ground",
+      "size_mm": [
+        95.16369237235473,
+        91.24216007637207
+      ],
+      "best": "D0008",
+      "crop": "crops/D0008_missing_fastener.jpg",
+      "detections": [
+        "D0008",
+        "D0006"
+      ],
+      "media": [
+        "M0005",
+        "M0006"
+      ],
+      "status": "OPEN",
+      "id": "F005"
+    },
+    {
+      "cls": "dent",
+      "label": "Dent",
+      "conf": 0.5495,
+      "severity": "HIGH",
+      "zone": "Nose",
+      "reason": "dent: base MEDIUM; diameter ~615 mm, depth must be measured; confidence 55%: confirm visually",
+      "review": true,
+      "point_enu": [
+        -0.3485025217182921,
+        17.10467733509,
+        4.903207378525087
+      ],
+      "body_fru": [
+        17.10467733509,
+        -0.3485025217182921,
+        4.903207378525087
+      ],
+      "description": "1.7 m aft of nose tip, 0.3 m left of centre, 4.9 m above ground",
+      "size_mm": [
+        614.6767762932654,
+        437.4843188498053
+      ],
+      "best": "D0002",
+      "crop": "crops/D0002_dent.jpg",
+      "detections": [
+        "D0002",
+        "D0001",
+        "D0026",
+        "D0025",
+        "D0028",
+        "D0003"
+      ],
+      "media": [
+        "M0001",
+        "M0002",
+        "M0003",
+        "M0013",
+        "M0014",
+        "M0015"
+      ],
+      "status": "OPEN",
+      "id": "F006"
+    },
+    {
+      "cls": "dent",
+      "label": "Dent",
+      "conf": 0.7751,
+      "severity": "HIGH",
+      "zone": "Right Wing",
+      "reason": "dent: base MEDIUM; diameter ~941 mm, depth must be measured",
+      "review": false,
+      "point_enu": [
+        15.034677110472671,
+        -4.616983440967657,
+        2.7832753471057625
+      ],
+      "body_fru": [
+        -4.616983440967657,
+        15.034677110472671,
+        2.7832753471057625
+      ],
+      "description": "23.4 m aft of nose tip, 15.0 m right of centre, 2.8 m above ground",
+      "size_mm": [
+        736.7572085726457,
+        940.5243028845806
+      ],
+      "best": "D0013",
+      "crop": "crops/D0013_dent.jpg",
+      "detections": [
+        "D0013",
+        "D0010",
+        "D0012"
+      ],
+      "media": [
+        "M0007",
+        "M0008",
+        "M0009"
+      ],
+      "status": "OPEN",
+      "id": "F007"
+    },
+    {
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "conf": 0.881,
+      "severity": "HIGH",
+      "zone": "Tail",
+      "reason": "corrosion: base MEDIUM; area ~11060 cm2",
+      "review": false,
+      "point_enu": [
+        -3.702065898538896,
+        -16.574027593688733,
+        4.627881364361741
+      ],
+      "body_fru": [
+        -16.574027593688733,
+        -3.702065898538896,
+        4.627881364361741
+      ],
+      "description": "35.4 m aft of nose tip, 3.7 m left of centre, 4.6 m above ground",
+      "size_mm": [
+        1165.9578029696074,
+        948.5791301069946
+      ],
+      "best": "D0020",
+      "crop": "crops/D0020_corrosion.jpg",
+      "detections": [
+        "D0020",
+        "D0015",
+        "D0018"
+      ],
+      "media": [
+        "M0010",
+        "M0011",
+        "M0012"
+      ],
+      "status": "OPEN",
+      "id": "F008"
+    }
+  ],
+  "analysis": {
+    "model": "aeroinspect/models/defects.pt",
+    "model_card": {
+      "weights": "aeroinspect/models/defects.pt",
+      "trained_on": "datasets/synthetic_defects/data.yaml",
+      "start_weights": "yolov8n.pt",
+      "epochs_trained": 6,
+      "imgsz": 640,
+      "classes": [
+        "crack",
+        "dent",
+        "corrosion",
+        "missing_fastener"
+      ],
+      "mAP50": 0.8689008817161035,
+      "mAP50_95": 0.5976089297841207,
+      "precision": 0.9177593506228584,
+      "recall": 0.7862470423215019,
+      "per_class_AP50": {
+        "crack": 0.862835048578202,
+        "dent": 0.7511070722660268,
+        "corrosion": 0.9687808320731424,
+        "missing_fastener": 0.8928805739470428
+      },
+      "created": "2026-12-23 21:15"
+    },
+    "conf": 0.4,
+    "finished": "2026-12-23 21:27:38",
+    "seconds": 3.8,
+    "n_images": 15,
+    "ms_per_image": 254.9
+  },
+  "progress": null,
+  "mission": {
+    "planner": "RRT* + shortcut + Chaikin",
+    "controller": "cascaded PD (offboard attitude)",
+    "viewpoints": [
+      "Nose",
+      "Left Wing",
+      "Right Wing",
+      "Tail",
+      "Nose"
+    ],
+    "shots_per_viewpoint": 3,
+    "flight_results": "results_gps_denied"
+  },
+  "ground_truth_eval": {
+    "n_seeded": 8,
+    "detected": 8,
+    "recall": 1.0,
+    "false_findings": 0,
+    "precision": 1.0,
+    "mean_loc_error_m": 0.370375,
+    "max_loc_error_m": 0.573,
+    "rows": [
+      {
+        "gt_id": 1,
+        "cls": "dent",
+        "zone": "Nose",
+        "found": true,
+        "finding": "F006",
+        "error_m": 0.184
+      },
+      {
+        "gt_id": 2,
+        "cls": "crack",
+        "zone": "Nose",
+        "found": true,
+        "finding": "F001",
+        "error_m": 0.5
+      },
+      {
+        "gt_id": 3,
+        "cls": "corrosion",
+        "zone": "Left Wing",
+        "found": true,
+        "finding": "F004",
+        "error_m": 0.573
+      },
+      {
+        "gt_id": 4,
+        "cls": "missing_fastener",
+        "zone": "Left Wing",
+        "found": true,
+        "finding": "F005",
+        "error_m": 0.473
+      },
+      {
+        "gt_id": 5,
+        "cls": "crack",
+        "zone": "Right Wing",
+        "found": true,
+        "finding": "F002",
+        "error_m": 0.15
+      },
+      {
+        "gt_id": 6,
+        "cls": "dent",
+        "zone": "Right Wing",
+        "found": true,
+        "finding": "F007",
+        "error_m": 0.435
+      },
+      {
+        "gt_id": 7,
+        "cls": "corrosion",
+        "zone": "Tail",
+        "found": true,
+        "finding": "F008",
+        "error_m": 0.2
+      },
+      {
+        "gt_id": 8,
+        "cls": "crack",
+        "zone": "Tail",
+        "found": true,
+        "finding": "F003",
+        "error_m": 0.448
+      }
+    ]
+  },
+  "report": {
+    "map": "report/defect_map.png",
+    "docx": "report/inspection_report_VT-SIM.docx",
+    "html": "report/report.html",
+    "csv": "report/findings.csv",
+    "json": "report/findings.json"
+  }
+}

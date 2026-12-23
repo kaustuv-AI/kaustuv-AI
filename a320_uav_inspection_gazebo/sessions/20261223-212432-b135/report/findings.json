@@ -1,0 +1,346 @@
+{
+  "aircraft": {
+    "aircraft_id": "MSN-SIM-001",
+    "registration": "VT-SIM",
+    "type": "Airbus A320",
+    "zone": "Full aircraft (Nose, Wings, Tail)",
+    "inspector": "Simulation",
+    "date": "2026-12-23",
+    "location": "Hangar bay 1 (GPS-denied)",
+    "notes": ""
+  },
+  "summary": {
+    "images": 15,
+    "analysed": 15,
+    "detections": 28,
+    "findings": 8,
+    "by_class": {
+      "crack": 3,
+      "dent": 2,
+      "corrosion": 2,
+      "missing_fastener": 1,
+      "scratch": 0,
+      "paint_damage": 0,
+      "other": 0
+    },
+    "by_severity": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 5,
+      "CRITICAL": 3
+    },
+    "critical": 8,
+    "rejected": 0,
+    "confirmed": 0,
+    "zones": [
+      "Left Wing",
+      "Nose",
+      "Right Wing",
+      "Tail"
+    ]
+  },
+  "findings": [
+    {
+      "cls": "crack",
+      "label": "Crack",
+      "conf": 0.901,
+      "severity": "CRITICAL",
+      "zone": "Nose",
+      "reason": "crack: base HIGH; length ~411 mm > 25 mm",
+      "review": false,
+      "point_enu": [
+        0.8063072308473189,
+        16.773347142601235,
+        4.85211241542516
+      ],
+      "body_fru": [
+        16.773347142601235,
+        0.8063072308473189,
+        4.85211241542516
+      ],
+      "description": "2.0 m aft of nose tip, 0.8 m right of centre, 4.9 m above ground",
+      "size_mm": [
+        410.99769798626915,
+        332.6432622967776
+      ],
+      "best": "D0027",
+      "crop": "crops/D0027_crack.jpg",
+      "detections": [
+        "D0027"
+      ],
+      "media": [
+        "M0015"
+      ],
+      "status": "OPEN",
+      "id": "F001"
+    },
+    {
+      "cls": "crack",
+      "label": "Crack",
+      "conf": 0.781,
+      "severity": "CRITICAL",
+      "zone": "Right Wing",
+      "reason": "crack: base HIGH; length ~716 mm > 25 mm",
+      "review": false,
+      "point_enu": [
+        15.940719978376205,
+        -5.6523859905106475,
+        2.7777907589499033
+      ],
+      "body_fru": [
+        -5.6523859905106475,
+        15.940719978376205,
+        2.7777907589499033
+      ],
+      "description": "24.4 m aft of nose tip, 15.9 m right of centre, 2.8 m above ground",
+      "size_mm": [
+        352.82489555335627,
+        716.1413165394071
+      ],
+      "best": "D0009",
+      "crop": "crops/D0009_crack.jpg",
+      "detections": [
+        "D0009",
+        "D0011",
+        "D0014"
+      ],
+      "media": [
+        "M0007",
+        "M0008",
+        "M0009"
+      ],
+      "status": "OPEN",
+      "id": "F002"
+    },
+    {
+      "cls": "crack",
+      "label": "Crack",
+      "conf": 0.6177,
+      "severity": "CRITICAL",
+      "zone": "Tail",
+      "reason": "crack: base HIGH; length ~857 mm > 25 mm",
+      "review": false,
+      "point_enu": [
+        3.7590791302109157,
+        -16.87634583065381,
+        4.630146591625426
+      ],
+      "body_fru": [
+        -16.87634583065381,
+        3.7590791302109157,
+        4.630146591625426
+      ],
+      "description": "35.7 m aft of nose tip, 3.8 m right of centre, 4.6 m above ground",
+      "size_mm": [
+        273.830597720993,
+        856.9356189920578
+      ],
+      "best": "D0021",
+      "crop": "crops/D0021_crack.jpg",
+      "detections": [
+        "D0021",
+        "D0019"
+      ],
+      "media": [
+        "M0011",
+        "M0012"
+      ],
+      "status": "OPEN",
+      "id": "F003"
+    },
+    {
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "conf": 0.9112,
+      "severity": "HIGH",
+      "zone": "Left Wing",
+      "reason": "corrosion: base MEDIUM; area ~4500 cm2",
+      "review": false,
+      "point_enu": [
+        -15.738391155874943,
+        -5.196273267753093,
+        2.7770828632756333
+      ],
+      "body_fru": [
+        -5.196273267753093,
+        -15.738391155874943,
+        2.7770828632756333
+      ],
+      "description": "24.0 m aft of nose tip, 15.7 m left of centre, 2.8 m above ground",
+      "size_mm": [
+        634.7254227079151,
+        709.0366888670098
+      ],
+      "best": "D0007",
+      "crop": "crops/D0007_corrosion.jpg",
+      "detections": [
+        "D0007",
+        "D0005",
+        "D0004"
+      ],
+      "media": [
+        "M0004",
+        "M0005",
+        "M0006"
+      ],
+      "status": "OPEN",
+      "id": "F004"
+    },
+    {
+      "cls": "missing_fastener",
+      "label": "Missing Fastener",
+      "conf": 0.537,
+      "severity": "HIGH",
+      "zone": "Left Wing",
+      "reason": "missing fastener: base HIGH; confidence 54%: confirm visually",
+      "review": true,
+      "point_enu": [
+        -17.06894486681443,
+        -6.458279143637743,
+        2.775049563634843
+      ],
+      "body_fru": [
+        -6.458279143637743,
+        -17.06894486681443,
+        2.775049563634843
+      ],
+      "description": "25.2 m aft of nose tip, 17.1 m left of centre, 2.8 m above ground",
+      "size_mm": [
+        95.16369237235473,
+        91.24216007637207
+      ],
+      "best": "D0008",
+      "crop": "crops/D0008_missing_fastener.jpg",
+      "detections": [
+        "D0008",
+        "D0006"
+      ],
+      "media": [
+        "M0005",
+        "M0006"
+      ],
+      "status": "OPEN",
+      "id": "F005"
+    },
+    {
+      "cls": "dent",
+      "label": "Dent",
+      "conf": 0.5495,
+      "severity": "HIGH",
+      "zone": "Nose",
+      "reason": "dent: base MEDIUM; diameter ~615 mm, depth must be measured; confidence 55%: confirm visually",
+      "review": true,
+      "point_enu": [
+        -0.3485025217182921,
+        17.10467733509,
+        4.903207378525087
+      ],
+      "body_fru": [
+        17.10467733509,
+        -0.3485025217182921,
+        4.903207378525087
+      ],
+      "description": "1.7 m aft of nose tip, 0.3 m left of centre, 4.9 m above ground",
+      "size_mm": [
+        614.6767762932654,
+        437.4843188498053
+      ],
+      "best": "D0002",
+      "crop": "crops/D0002_dent.jpg",
+      "detections": [
+        "D0002",
+        "D0001",
+        "D0026",
+        "D0025",
+        "D0028",
+        "D0003"
+      ],
+      "media": [
+        "M0001",
+        "M0002",
+        "M0003",
+        "M0013",
+        "M0014",
+        "M0015"
+      ],
+      "status": "OPEN",
+      "id": "F006"
+    },
+    {
+      "cls": "dent",
+      "label": "Dent",
+      "conf": 0.7751,
+      "severity": "HIGH",
+      "zone": "Right Wing",
+      "reason": "dent: base MEDIUM; diameter ~941 mm, depth must be measured",
+      "review": false,
+      "point_enu": [
+        15.034677110472671,
+        -4.616983440967657,
+        2.7832753471057625
+      ],
+      "body_fru": [
+        -4.616983440967657,
+        15.034677110472671,
+        2.7832753471057625
+      ],
+      "description": "23.4 m aft of nose tip, 15.0 m right of centre, 2.8 m above ground",
+      "size_mm": [
+        736.7572085726457,
+        940.5243028845806
+      ],
+      "best": "D0013",
+      "crop": "crops/D0013_dent.jpg",
+      "detections": [
+        "D0013",
+        "D0010",
+        "D0012"
+      ],
+      "media": [
+        "M0007",
+        "M0008",
+        "M0009"
+      ],
+      "status": "OPEN",
+      "id": "F007"
+    },
+    {
+      "cls": "corrosion",
+      "label": "Corrosion",
+      "conf": 0.881,
+      "severity": "HIGH",
+      "zone": "Tail",
+      "reason": "corrosion: base MEDIUM; area ~11060 cm2",
+      "review": false,
+      "point_enu": [
+        -3.702065898538896,
+        -16.574027593688733,
+        4.627881364361741
+      ],
+      "body_fru": [
+        -16.574027593688733,
+        -3.702065898538896,
+        4.627881364361741
+      ],
+      "description": "35.4 m aft of nose tip, 3.7 m left of centre, 4.6 m above ground",
+      "size_mm": [
+        1165.9578029696074,
+        948.5791301069946
+      ],
+      "best": "D0020",
+      "crop": "crops/D0020_corrosion.jpg",
+      "detections": [
+        "D0020",
+        "D0015",
+        "D0018"
+      ],
+      "media": [
+        "M0010",
+        "M0011",
+        "M0012"
+      ],
+      "status": "OPEN",
+      "id": "F008"
+    }
+  ]
+}

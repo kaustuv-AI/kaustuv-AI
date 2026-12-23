@@ -1,0 +1,9 @@
+finding,type,severity,confidence,zone,location,size,fwd_m,right_m,up_m,photos,inspector_status,recommended_action
+F001,Crack,CRITICAL,0.90,Nose,"2.0 m aft of nose tip, 0.8 m right of centre, 4.9 m above ground",~411 x 333 mm,16.77,0.81,4.85,M0015,OPEN,Ground aircraft until assessed - NDT + SRM check
+F002,Crack,CRITICAL,0.78,Right Wing,"24.4 m aft of nose tip, 15.9 m right of centre, 2.8 m above ground",~353 x 716 mm,-5.65,15.94,2.78,M0007 M0008 M0009,OPEN,Ground aircraft until assessed - NDT + SRM check
+F003,Crack,CRITICAL,0.62,Tail,"35.7 m aft of nose tip, 3.8 m right of centre, 4.6 m above ground",~274 x 857 mm,-16.88,3.76,4.63,M0011 M0012,OPEN,Ground aircraft until assessed - NDT + SRM check
+F004,Corrosion,HIGH,0.91,Left Wing,"24.0 m aft of nose tip, 15.7 m left of centre, 2.8 m above ground",~635 x 709 mm,-5.20,-15.74,2.78,M0004 M0005 M0006,OPEN,Engineering assessment before next flight
+F005,Missing Fastener,HIGH,0.54,Left Wing,"25.2 m aft of nose tip, 17.1 m left of centre, 2.8 m above ground",~95 x 91 mm,-6.46,-17.07,2.78,M0005 M0006,OPEN,Engineering assessment before next flight
+F006,Dent,HIGH,0.55,Nose,"1.7 m aft of nose tip, 0.3 m left of centre, 4.9 m above ground",~615 x 437 mm,17.10,-0.35,4.90,M0001 M0002 M0003 M0013 M0014 M0015,OPEN,Engineering assessment before next flight
+F007,Dent,HIGH,0.78,Right Wing,"23.4 m aft of nose tip, 15.0 m right of centre, 2.8 m above ground",~737 x 941 mm,-4.62,15.03,2.78,M0007 M0008 M0009,OPEN,Engineering assessment before next flight
+F008,Corrosion,HIGH,0.88,Tail,"35.4 m aft of nose tip, 3.7 m left of centre, 4.6 m above ground",~1166 x 949 mm,-16.57,-3.70,4.63,M0010 M0011 M0012,OPEN,Engineering assessment before next flight

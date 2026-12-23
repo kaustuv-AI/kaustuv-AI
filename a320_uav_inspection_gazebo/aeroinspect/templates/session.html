@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}{{ s.aircraft.registration or s.id }} - AeroInspect{% endblock %}
+{% block header_right %}
+  <span class="status {{ s.status }}" id="status">{{ s.status }}</span>
+  <a class="btn" href="{{ url_for('index') }}">&larr; Inspections</a>
+{% endblock %}
+{% block content %}
+<div class="grid g3">
+  <div class="card"><h2>Aircraft info</h2>
+    {% for k, lbl in [('aircraft_id','Aircraft ID'),('registration','Tail number'),('type','Aircraft type'),('zone','Inspection zone'),('inspector','Inspector'),('date','Date'),('location','Location')] %}
+    <div class="row" style="margin:2px 0"><span class="muted small" style="flex:0 0 105px">{{ lbl }}</span>
+      <input class="ac" data-k="{{ k }}" value="{{ s.aircraft[k] }}"></div>{% endfor %}
+  </div>
+  <div class="card navbox"><h2>Navigation (GPS-denied)</h2>
+    {% set n = s.navigation or {} %}
+    <div><span>Source</span><span>{{ 'UAV flight' if s.source=='drone' else 'uploaded media' }}</span></div>
+    <div><span>Positioning</span><span class="small">{{ n.mode or 'n/a' }}</span></div>
+    <div><span>GNSS</span><span>{{ n.gnss or '-' }}</span></div>
+    <div><span>Nav. error RMS / max</span><span>{% if n.nav_error_rms_m is defined %}{{ '%.2f'|format(n.nav_error_rms_m) }} / {{ '%.2f'|format(n.nav_error_max_m) }} m{% else %}-{% endif %}</span></div>
+    <div><span>Path tracking RMS</span><span>{% if n.tracking_rms_m is defined %}{{ '%.2f'|format(n.tracking_rms_m) }} m{% else %}-{% endif %}</span></div>
+    <div><span>Min. distance to aircraft</span><span>{% if n.true_min_clearance_m is defined %}{{ '%.2f'|format(n.true_min_clearance_m) }} m (req. {{ n.required_separation_m }} m){% elif n.min_clearance_m is defined %}{{ '%.2f'|format(n.min_clearance_m) }} m{% else %}-{% endif %}</span></div>
+    <div><span>Photos</span><span>{{ summary.images }} ({{ summary.analysed }} analysed)</span></div>
+  </div>
+  <div class="card"><h2>AI analysis engine</h2>
+    <div class="navbox">
+      <div><span>Model</span><span class="small">YOLOv8 &middot; {{ (s.analysis or {}).model or 'aeroinspect/models/defects.pt' }}</span></div>
+      <div><span>Runs</span><span>on this computer (offline)</span></div>
+      <div><span>Speed</span><span>{% if s.analysis and s.analysis.ms_per_image %}{{ s.analysis.ms_per_image|round|int }} ms / image{% else %}-{% endif %}</span></div>
+      {% if s.analysis and s.analysis.model_card %}<div><span>Validation mAP50</span><span>{{ '%.3f'|format(s.analysis.model_card.mAP50) }}</span></div>{% endif %}
+    </div>
+    <label>Confidence cut-off: <b id="confv">{{ (s.settings.conf*100)|round|int }}</b>%</label>
+    <input type="range" id="conf" min="10" max="90" value="{{ (s.settings.conf*100)|round|int }}" oninput="confv.textContent=this.value">
+    <div class="row" style="margin-top:10px"><button class="btn pri" id="analyse">Analyze all images</button></div>
+    <div class="progress" style="margin-top:8px"><div id="bar"></div></div>
+    <div class="small muted" id="ptext">{{ s.error or '' }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row"><h2 style="flex:0 0 auto;margin:0">Defect summary</h2><span></span>
+    <a class="btn" href="{{ url_for('session_report', sid=s.id, fmt='docx') }}" style="flex:0 0 auto">Word report</a>
+    <a class="btn" href="{{ url_for('session_report', sid=s.id, fmt='html') }}" target="_blank" style="flex:0 0 auto">HTML report</a>
+    <a class="btn" href="{{ url_for('session_report', sid=s.id, fmt='csv') }}" style="flex:0 0 auto">Results CSV</a>
+    <a class="btn pri" href="{{ url_for('session_zip', sid=s.id) }}" style="flex:0 0 auto">Download ZIP</a></div>
+  <div class="kpis" style="margin-top:10px">
+    {% for c in ['crack','dent','missing_fastener','corrosion'] %}
+    <div class="kpi {{ c }}"><b>{{ summary.by_class[c] }}</b><span>{{ labels[c] }}{{ 's' if c!='corrosion' else '' }}</span></div>{% endfor %}
+  </div>
+  <p class="small" style="margin:10px 0 0">{{ summary.findings }} findings from {{ summary.detections }} detections:
+    {% for l in levels|reverse %}<span class="sev {{ l }}">{{ summary.by_severity[l] }} {{ l }}</span> {% endfor %}
+    {% if s.ground_truth_eval %}&nbsp; <span class="muted">simulation check: {{ s.ground_truth_eval.detected }}/{{ s.ground_truth_eval.n_seeded }} seeded defects found,
+      mean position error {{ '%.2f'|format(s.ground_truth_eval.mean_loc_error_m or 0) }} m</span>{% endif %}</p>
+</div>
+
+<div class="grid g-side">
+  <div class="card"><h2>Media preview</h2>
+    <div class="filters" id="filters">
+      <button class="btn sm on" data-f="all">All</button><button class="btn sm" data-f="crack">Cracks</button>
+      <button class="btn sm" data-f="dent">Dents</button><button class="btn sm" data-f="missing_fastener">Missing fastener</button>
+      <button class="btn sm" data-f="corrosion">Corrosion</button><button class="btn sm" data-f="critical">Critical / high only</button>
+    </div>
+    <div class="viewer"><canvas id="cv"></canvas></div>
+    <div class="small muted" id="caption"></div>
+    <div class="thumbs" id="thumbs"></div>
+    <form id="up" class="row" style="margin-top:6px"><input type="file" name="media" multiple accept="image/*,video/*">
+      <button class="btn sm" style="flex:0 0 auto">Upload more</button></form>
+  </div>
+  <div class="card"><h2>Aircraft defect map</h2>
+    {% if s.report and s.report.map %}<img src="{{ url_for('session_file', sid=s.id, rel=s.report.map) }}" style="width:100%;border-radius:8px;background:#fff">
+    {% else %}<p class="muted">Shown after analysis (needs photo poses from a UAV flight).</p>{% endif %}
+  </div>
+</div>
+
+<div class="card"><h2>Findings register (inspector review)</h2>
+  <table><tr><th>ID</th><th>Close-up</th><th>Type</th><th>Zone</th><th>Location on aircraft</th><th>Size</th><th>Conf.</th><th>Severity</th><th>Action</th><th>Review</th></tr>
+  {% for f in s.findings %}
+  <tr class="{{ 'fp' if f.status=='FALSE_POSITIVE' else '' }}" id="row-{{ f.id }}">
+    <td><b>{{ f.id }}</b></td><td><img class="crop" src="{{ url_for('session_file', sid=s.id, rel=f.crop) }}"></td>
+    <td>{{ f.label }}</td><td>{{ f.zone }}</td><td class="small">{{ f.description or '-' }}</td>
+    <td class="small">{% if f.size_mm %}~{{ f.size_mm[0]|round|int }} x {{ f.size_mm[1]|round|int }} mm{% else %}-{% endif %}</td>
+    <td>{{ (f.conf*100)|round|int }}%</td><td><span class="sev {{ f.severity }}">{{ f.severity }}</span>{% if f.review %}<br><span class="small muted">review</span>{% endif %}</td>
+    <td class="small">{{ actions[f.severity] }}</td>
+    <td><button class="btn sm ok" onclick="review('{{ f.id }}','CONFIRMED')">{{ '&#10003; ' if f.status=='CONFIRMED' else '' }}Confirm</button>
+        <button class="btn sm bad" onclick="review('{{ f.id }}','FALSE_POSITIVE')">False +</button></td></tr>
+  {% else %}<tr><td colspan="10" class="muted">No findings yet - run the analysis.</td></tr>{% endfor %}
+  </table>
+</div>
+
+<div class="card"><h2>Inspection log</h2>
+  <table><tr><th>Det.</th><th>Photo</th><th>Zone / view-point</th><th>Drone position E, N, U [m]</th><th>Time</th><th>Class</th><th>Conf.</th><th>Severity</th></tr>
+  {% for d in s.detections %}{% set m = (s.media|selectattr('id','equalto',d.media_id)|list)[0] %}
+  <tr><td>{{ d.id }}</td><td>{{ d.media_id }}</td><td>{{ d.zone }}{% if m.viewpoint and m.viewpoint != d.zone %} <span class="muted small">({{ m.viewpoint }})</span>{% endif %}</td>
+    <td class="mono">{% if m.pose %}{{ m.pose.p_enu|map('round',1)|join(', ') }}{% else %}-{% endif %}</td>
+    <td class="small">{% if m.t is not none %}{{ '%.1f'|format(m.t) }} s{% else %}{{ m.added }}{% endif %}</td>
+    <td>{{ d.label|upper }}</td><td>{{ (d.conf*100)|round|int }}%</td><td><span class="sev {{ d.severity }}">{{ d.severity }}</span></td></tr>
+  {% else %}<tr><td colspan="8" class="muted">-</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const SID = {{ s.id|tojson }};
+let S = null, cur = 0, filt = 'all';
+const COL = {crack:'#eb3c3c', dent:'#ffd700', corrosion:'#dc7800', missing_fastener:'#c850e6', scratch:'#3cc8c8', paint_damage:'#3c78b4', other:'#a0a0a0'};
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), img = new Image();
+function fileUrl(rel){ return `/session/${SID}/file/${rel}`; }
+function keep(d){ return filt==='all' || d.cls===filt || (filt==='critical' && (d.severity==='CRITICAL'||d.severity==='HIGH')); }
+function draw(){
+  if (!S || !S.media.length) return;
+  const m = S.media[cur]; cv.width = img.naturalWidth; cv.height = img.naturalHeight; ctx.drawImage(img,0,0);
+  const ds = S.detections.filter(d => d.media_id===m.id && keep(d));
+  const lw = Math.max(2, cv.width/400);
+  for (const d of ds){ const [x0,y0,x1,y1] = d.box; ctx.lineWidth = lw; ctx.strokeStyle = COL[d.cls]; ctx.strokeRect(x0,y0,x1-x0,y1-y0);
+    const t = `${d.id} ${d.label} ${Math.round(d.conf*100)}%`; ctx.font = `${Math.round(lw*7)}px sans-serif`;
+    const w = ctx.measureText(t).width + 8, h = lw*9; ctx.fillStyle = COL[d.cls]; ctx.fillRect(x0, Math.max(0,y0-h), w, h);
+    ctx.fillStyle = '#000'; ctx.fillText(t, x0+4, Math.max(h-4, y0-4)); }
+  caption.textContent = `${m.id} - ${m.viewpoint||m.name} - ${ds.length} defect(s) shown` + (m.pose ? ` - drone at E ${m.pose.p_enu[0].toFixed(1)}, N ${m.pose.p_enu[1].toFixed(1)}, U ${m.pose.p_enu[2].toFixed(1)} m (aircraft frame)` : '');
+}
+function select(i){ cur = i; img.onload = draw; img.src = fileUrl(S.media[i].file);
+  document.querySelectorAll('#thumbs img').forEach((e,k) => e.classList.toggle('sel', k===i)); }
+function thumbs(){ const t = document.getElementById('thumbs'); t.innerHTML = '';
+  S.media.forEach((m,i) => { const n = S.detections.filter(d => d.media_id===m.id && keep(d)).length;
+    const w = document.createElement('span'); w.className='n'; w.innerHTML = `<img src="${fileUrl(m.file)}" title="${m.id}">` + (n?`<i>${n}</i>`:'');
+    w.firstChild.onclick = () => select(i); t.appendChild(w); }); }
+function load(first){ fetch(`/api/session/${SID}`).then(r=>r.json()).then(d => { const was = S && S.status; S = d;
+  status.textContent = d.status; status.className = 'status ' + d.status;
+  if (d.progress){ bar.style.width = (100*d.progress.done/Math.max(1,d.progress.total))+'%'; ptext.textContent = `analysing ${d.progress.done}/${d.progress.total} images ...`; }
+  if (first){ thumbs(); if (d.media.length) select(0); }
+  if (d.running || d.status==='QUEUED' || d.status==='ANALYSING') setTimeout(()=>load(false), 1500);
+  else if (was && was!==d.status) location.reload(); }); }
+document.getElementById('analyse').onclick = () => fetch(`/api/session/${SID}/analyze`, {method:'POST', headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({conf: conf.value/100})}).then(()=>{ S.status='QUEUED'; status.textContent='QUEUED'; load(false); });
+document.querySelectorAll('#filters .btn').forEach(b => b.onclick = () => { filt = b.dataset.f;
+  document.querySelectorAll('#filters .btn').forEach(x => x.classList.toggle('on', x===b)); thumbs(); draw(); });
+document.querySelectorAll('.ac').forEach(i => i.onchange = () => fetch(`/api/session/${SID}/aircraft`, {method:'POST',
+  headers:{'Content-Type':'application/json'}, body: JSON.stringify({[i.dataset.k]: i.value})}));
+function review(id, st){ fetch(`/api/session/${SID}/finding/${id}`, {method:'POST', headers:{'Content-Type':'application/json'},
+  body: JSON.stringify({status: st})}).then(()=>location.reload()); }
+document.getElementById('up').onsubmit = e => { e.preventDefault(); fetch(`/api/session/${SID}/upload`, {method:'POST', body:new FormData(e.target)})
+  .then(()=>location.reload()); };
+load(true);
+</script>
+{% endblock %}

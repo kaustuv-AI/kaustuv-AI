@@ -220,6 +220,12 @@
       <name>a320</name>
       <pose>0 0 0 0 0 1.5708</pose>
     </include>
+    <!-- ArUco floor markers for GPS-denied navigation (tools/make_fiducials.py) -->
+    <include>
+      <uri>model://aruco_field</uri>
+      <name>aruco_field</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
     <!-- UAV take-off / landing pad, 35 m south of the aircraft (drone spawns here) -->
     <model name="landing_pad">
       <static>true</static>

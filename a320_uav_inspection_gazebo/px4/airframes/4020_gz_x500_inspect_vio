@@ -1,0 +1,29 @@
+#!/bin/sh
+#
+# @name Gazebo x500 inspection drone - GPS-DENIED (external vision / VIO)
+#
+# @type Quadrotor
+#
+# Copied into PX4 by scripts/run_sim.sh (NAV=vision). The same parameters are
+# used on the real drone (see docs/FIELD_DEPLOYMENT.md).
+
+PX4_SIM_MODEL=${PX4_SIM_MODEL:=x500_inspect_vio}
+
+. ${R}etc/init.d-posix/airframes/4001_gz_x500
+
+# ---- navigation without GNSS --------------------------------------------
+param set-default SYS_HAS_GPS 0          # no GNSS receiver expected
+param set-default EKF2_GPS_CTRL 0        # never fuse GNSS
+param set-default EKF2_EV_CTRL 15        # fuse vision: horizontal pos, vertical pos, velocity, yaw
+param set-default EKF2_HGT_REF 3         # height reference = vision (baro drifts indoors / with doors)
+param set-default EKF2_BARO_CTRL 1       # baro still fused as a secondary height source
+param set-default EKF2_MAG_TYPE 5        # no magnetometer: steel hangar / aircraft distort it; yaw from vision
+param set-default EKF2_EV_DELAY 20       # [ms] camera-to-EKF latency of the VIO
+param set-default EKF2_EV_NOISE_MD 0     # use the covariance sent by the VIO (bounded below by:)
+param set-default EKF2_EVP_NOISE 0.05    # [m]
+param set-default EKF2_EVV_NOISE 0.20    # [m/s] VIO velocity is noisier than its position
+param set-default EKF2_EVA_NOISE 0.05    # [rad]
+param set-default COM_ARM_WO_GPS 1       # allow arming without GNSS
+# lost vision -> failsafe: land (there is no GNSS to fall back on)
+param set-default COM_POS_FS_DELAY 1
+param set-default COM_POSCTL_NAVL 1       # Land/Descend

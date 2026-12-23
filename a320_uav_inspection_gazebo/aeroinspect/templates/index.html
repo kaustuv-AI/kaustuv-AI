@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid g-side">
+  <form class="card" method="post" action="{{ url_for('create_session') }}" enctype="multipart/form-data" id="newform">
+    <h2>New inspection</h2>
+    <div class="row">
+      <div><label>Aircraft ID</label><input name="aircraft_id" placeholder="e.g. MSN 5123"></div>
+      <div><label>Registration / tail number</label><input name="registration" placeholder="e.g. VT-ABC"></div>
+      <div><label>Aircraft type</label>
+        <select name="type"><option>Airbus A320</option><option>Airbus A321</option><option>Boeing 737</option><option>ATR 72</option><option>Other</option></select></div>
+    </div>
+    <div class="row">
+      <div><label>Inspection zone</label>
+        <select name="zone"><option>Full aircraft</option><option>Nose</option><option>Fuselage</option><option>Left Wing</option>
+          <option>Right Wing</option><option>Tail</option><option>Engines</option></select></div>
+      <div><label>Inspector</label><input name="inspector"></div>
+      <div><label>Date</label><input type="date" name="date" id="date"></div>
+    </div>
+    <div class="row">
+      <div><label>Location (hangar / bay - no GPS needed)</label><input name="location" value="Hangar bay 1"></div>
+      <div><label>Confidence cut-off: <b id="confv">40</b>%</label><input type="range" name="conf" min="10" max="90" value="40"
+             oninput="confv.textContent=this.value"></div>
+    </div>
+    <label>Notes</label><textarea name="notes" rows="2"></textarea>
+    <label>Inspection media - photos (JPG, PNG, WEBP), videos (MP4, MOV, AVI) or a whole folder</label>
+    <div class="drop" id="drop">Drag &amp; drop files here or
+      <label class="btn sm" style="display:inline">Choose files<input type="file" name="media" id="files" multiple accept="image/*,video/*" hidden></label>
+      <label class="btn sm" style="display:inline">Choose folder<input type="file" id="folder" webkitdirectory multiple hidden></label>
+      <div id="picked" class="small" style="margin-top:8px"></div></div>
+    <div class="row" style="margin-top:12px">
+      <label style="flex:0 0 auto"><input type="checkbox" name="samples" value="1" style="width:auto"> add sample images</label>
+      <span></span><button class="btn pri" style="flex:0 0 auto">Create inspection &rarr;</button>
+    </div>
+  </form>
+  <div class="card">
+    <h2>Inspections</h2>
+    <div class="slist">
+    {% for s in sessions %}
+      <a href="{{ url_for('session_page', sid=s.id) }}"><span><b>{{ s.data.aircraft.registration or s.data.aircraft.aircraft_id or s.id }}</b>
+        <span class="muted small"> {{ s.data.aircraft.type }} &middot; {{ s.data.created }} &middot; {{ 'UAV flight' if s.data.source=='drone' else 'upload' }}</span></span>
+        <span><span class="status {{ s.data.status }}">{{ s.data.status }}</span> <span class="muted small">{{ s.data.media|length }} img / {{ s.data.findings|length }} findings</span></span></a>
+    {% else %}<p class="muted">No inspections yet.</p>{% endfor %}
+    </div>
+    <p class="small muted" id="model"></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('date').valueAsDate = new Date();
+const drop = document.getElementById('drop'), files = document.getElementById('files'), folder = document.getElementById('folder');
+function show(){ picked.textContent = files.files.length ? files.files.length + ' file(s) selected' : ''; }
+function merge(list){ const dt = new DataTransfer(); for (const f of files.files) dt.items.add(f);
+  for (const f of list) if (/\.(jpe?g|png|webp|bmp|mp4|mov|avi|mkv)$/i.test(f.name)) dt.items.add(f); files.files = dt.files; show(); }
+files.onchange = show; folder.onchange = () => merge(folder.files);
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('hover'); };
+drop.ondragleave = () => drop.classList.remove('hover');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('hover'); merge(e.dataTransfer.files); };
+fetch('/api/model').then(r => r.json()).then(m => { model.textContent = m.weights_present ?
+  `Detector: YOLOv8 (${(m.card||{}).classes||''}) - val mAP50 ${m.card ? m.card.mAP50.toFixed(3) : '?'}` :
+  'Detector weights missing: run tools/train_yolo.py'; });
+</script>
+{% endblock %}

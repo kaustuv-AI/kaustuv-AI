@@ -1,0 +1,35 @@
+{
+  "_comment": "Nadir inspection camera. Values = simulated Gazebo camera. For the real camera: calibrate (OpenCV chessboard) and replace K, dist, width, height; mount = camera position in the body frame FLU [m].",
+  "width": 1280,
+  "height": 960,
+  "hfov": 1.2217,
+  "mount": [
+    0.12,
+    0.0,
+    -0.13
+  ],
+  "dist": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "K": [
+    [
+      914.0443685627914,
+      0.0,
+      640.0
+    ],
+    [
+      0.0,
+      914.0443685627914,
+      480.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ]
+}

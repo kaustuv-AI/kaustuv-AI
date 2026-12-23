@@ -39,6 +39,41 @@ def download_roboflow(spec, out_dir):
     return os.path.join(ds.location, "data.yaml")
 
 
+def prepare_data_yaml(path):
+    """Accept a data.yaml or the folder of an unzipped Roboflow export, and repair
+    the split paths: Roboflow writes "../train/images", which only works from one
+    particular working directory. Writes data_fixed.yaml next to the original."""
+    import glob
+    import yaml
+    if os.path.isdir(path):
+        found = sorted(glob.glob(os.path.join(path, "**", "data.yaml"), recursive=True), key=len)
+        if not found:
+            sys.exit(f"no data.yaml under {path}")
+        path = found[0]
+    base = os.path.dirname(os.path.abspath(path))
+    with open(path) as f:
+        d = yaml.safe_load(f)
+    for split in ("train", "val", "test"):
+        v = d.get(split)
+        if not isinstance(v, str):
+            continue
+        for cand in (v, os.path.join(base, v), os.path.join(base, v.replace("../", "", 1)),
+                     os.path.join(base, v.lstrip("./"))):
+            if os.path.isdir(cand):
+                d[split] = os.path.abspath(cand)
+                break
+        else:
+            if split != "test":
+                sys.exit(f"{split} images not found: {v} (relative to {base})")
+            d.pop(split)
+    d.pop("path", None)
+    out = os.path.join(base, "data_fixed.yaml")
+    with open(out, "w") as f:
+        yaml.safe_dump(d, f, sort_keys=False)
+    print(f"dataset: {out}  classes: {d.get('names')}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", help="data.yaml of a YOLOv8 dataset")
@@ -63,6 +98,8 @@ def main():
         a.data = download_roboflow(a.roboflow, os.path.join(ROOT, "datasets", a.roboflow.replace("/", "_")))
     if not a.data:
         sys.exit("give --data or --roboflow")
+    a.data_original = a.data
+    a.data = prepare_data_yaml(a.data)
 
     from ultralytics import YOLO
     t0 = time.time()
@@ -91,7 +128,7 @@ def finalize(best, a, t0):
     names = metrics.names
     card = {
         "weights": os.path.relpath(a.out, ROOT),
-        "trained_on": os.path.relpath(os.path.abspath(a.data), ROOT) if a.data else a.roboflow,
+        "trained_on": a.roboflow or os.path.relpath(os.path.abspath(getattr(a, "data_original", a.data)), ROOT),
         "start_weights": a.model,
         "epochs_trained": _epochs_done(best), "imgsz": a.imgsz,
         "classes": [names[i] for i in sorted(names)],

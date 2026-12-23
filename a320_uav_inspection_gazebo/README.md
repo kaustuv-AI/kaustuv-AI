@@ -111,7 +111,7 @@ Download *aircraft-defects-8plvs* version 2 from Roboflow in **YOLOv8** format a
 python3 tools/train_yolo.py --data path/to/data.yaml --model yolov8s.pt --epochs 100 --imgsz 1024
 ```
 
-Easiest way: open **`tools/train_on_colab.ipynb`** in Google Colab (GPU runtime) and run the cells top to bottom. It uploads the project zip, downloads the dataset, trains and downloads the model.
+Easiest way: follow **[docs/COLAB_TRAINING.md](docs/COLAB_TRAINING.md)** (copy-paste cells for Google Colab, GPU runtime), or upload `tools/train_on_colab.ipynb` to Colab and run the cells top to bottom. It uploads the project zip, downloads the dataset, trains and downloads the model.
 
 The best weights go to `aeroinspect/models/defects.pt` together with a model card (mAP, per-class AP) that
 appears in the report. Class names such as `Crack`, `Dent`, `missing-rivet` are mapped automatically. To regenerate

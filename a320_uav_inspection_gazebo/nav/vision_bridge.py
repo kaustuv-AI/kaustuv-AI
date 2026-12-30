@@ -167,7 +167,14 @@ def main():
     if a.source == "gz":
         from uavinsp.gz_truth import GzTruth
         truth = GzTruth()
-        truth.wait()
+        t_wait = time.time()
+        while True:                    # PX4 spawns the drone model: can take minutes on a slow PC
+            try:
+                truth.wait(timeout=10.0)
+                break
+            except TimeoutError:
+                print(f"[bridge] waiting for the drone model in Gazebo ({truth.topic}), "
+                      f"{time.time() - t_wait:.0f} s ...", flush=True)
         print(f"[bridge] Gazebo truth on {truth.topic} (simulated VIO, drift {a.drift}% of distance)")
     else:
         vio_in = UdpJsonVio(a.vio_port)

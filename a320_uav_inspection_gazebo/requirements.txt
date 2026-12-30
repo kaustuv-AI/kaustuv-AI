@@ -1,13 +1,13 @@
 # Python packages for the mission scripts (PX4 + Gazebo installed separately)
 mavsdk<4          # classic MAVSDK-Python API (System().connect()); v4 changed the API
 matplotlib
-numpy
 pillow
 pytest
 # Gazebo camera bindings come from apt:  sudo apt install python3-gz-transport13 python3-gz-msgs10
 # GPS-denied navigation + AI inspection
 pymavlink
-opencv-contrib-python   # includes cv2.aruco
+opencv-contrib-python>=4.8,<4.11   # includes cv2.aruco; 4.10 works with numpy 1.26 (Ubuntu 22.04 + Gazebo)
+numpy<2
 ultralytics             # YOLOv8
 flask
 python-docx

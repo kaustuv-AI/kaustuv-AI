@@ -81,6 +81,33 @@ Then:
 python3 tools/plot_gps_denied.py
 ```
 
+**One command for everything** (start the simulation, wait until PX4 is ready, fly, analyse, report). If
+something is wrong, it runs the diagnosis automatically:
+
+```bash
+PX4_DIR=~/PX4-Autopilot ./scripts/run_gps_denied.sh
+```
+
+To diagnose a running simulation from a second terminal:
+
+```bash
+python3 tools/check_sim.py
+```
+
+### D2b. Windows (WSL2) and slow PCs
+
+| symptom | cause | fix |
+|---|---|---|
+| `aruco hits 0` while the drone stands on the pad | **normal**: the camera is 17 cm above the pad marker and sees only a part of it | nothing to fix. Hits start right after take-off |
+| `Preflight Fail: ekf2 missing data` once, right after PX4 starts | **normal**: EKF2 is still starting | it disappears after a few seconds |
+| never `Ready for takeoff!` | PX4 gets no vision data: the bridge is not running, has crashed, or was started without `--start-pose` | start only with `scripts/run_sim.sh` / `scripts/run_gps_denied.sh` and read `results_gps_denied/sim_bridge.txt` |
+| camera photos black / blank (`tools/check_sim.py` says *blank*) | the camera sensor does not render with the WSL2 graphics driver | `SOFTGL=1 ./scripts/run_gps_denied.sh` (software rendering: always works, slower), or fix the GPU driver (next rows) |
+| real-time factor 0.3–0.5 (bottom-right of the Gazebo window) | software rendering (no GPU), Gazebo window open, or project on `/mnt/c` | not an error: PX4 runs in lock-step and the results are the same; the flight just takes longer. To speed it up: run without the window (default of `run_gps_denied.sh`); copy the project to `~` (Linux disk); in Windows PowerShell run `wsl --update` and install the latest GPU driver; then in Ubuntu `sudo add-apt-repository -y ppa:kisak/kisak-mesa && sudo apt update && sudo apt -y upgrade`; laptops with Intel + NVIDIA: `export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA` |
+| numpy / OpenCV version conflict warnings from pip | `opencv-python` 5.x wants numpy 2, other packages want numpy 1.26 | `pip uninstall -y opencv-python opencv-contrib-python` then `pip install -r requirements.txt` (installs OpenCV 4.10 + numpy 1.26, tested; never install both `opencv-python` and `opencv-contrib-python`) |
+| `FutureWarning: The 'mavsdk' package has been renamed` | harmless message from MAVSDK | ignore it (the project pins `mavsdk<4`) |
+
+Tested here at 0.4 x real time with a slowed-down simulator: PX4 became ready, the flight and the report were completed.
+
 ### D3. Inspection app (works with drone photos or any uploaded photos / videos)
 
 ```bash
